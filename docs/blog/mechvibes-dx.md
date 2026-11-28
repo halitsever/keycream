@@ -5,10 +5,10 @@ description: "MechvibesDX was the Rust rewrite of Mechvibes, now released as Mec
 date: 2026-11-28
 faq:
   - q: "What is Mechvibes DX?"
-    a: "MechvibesDX was the Rust rewrite of Mechvibes, built with the Dioxus UI framework. Its first beta came out in June 2025. In October 2026 it became Mechvibes 3, the official Mechvibes app, which replaces both MechvibesDX and the Electron-based Mechvibes 2."
-  - q: "Is MechvibesDX still being updated?"
-    a: "Under a new name. The same repository now publishes Mechvibes 3, and its README tells MechvibesDX users how to update. The last MechvibesDX release, 0.8.4, came out on 15 October 2026."
-  - q: "Does Mechvibes DX work on Mac?"
+    a: "It was the Rust rewrite of Mechvibes, built with the Dioxus UI framework. Its first beta came out in June 2025. In October 2026 it became Mechvibes 3, the official Mechvibes app, which replaces both DX and the Electron-based Mechvibes 2."
+  - q: "Is DX still being updated?"
+    a: "Under a new name. The same repository now publishes Mechvibes 3, and its README tells DX users how to update. The last DX release, 0.8.4, came out on 15 October 2026."
+  - q: "Does the DX app work on a Mac?"
     a: "Mechvibes 3 has macOS builds for Apple Silicon and Intel. Its README calls them experimental: ad-hoc signed, not notarized, and not tested on real hardware by the maintainer. It needs Accessibility and Input Monitoring permissions."
   - q: "Can KeyCream use Mechvibes sound packs?"
     a: "KeyCream reads classic Mechvibes packs (the V1 config.json format) and its seven bundled packs come from the Mechvibes project. It does not read the V2 format that Mechvibes 3 uses, and a new pack goes in when you build KeyCream from source."
@@ -22,17 +22,17 @@ If you searched for Mechvibes DX, you probably saw the name on a download page o
 
 ## Where the name came from
 
-Mechvibes started as an Electron app. MechvibesDX was a rewrite in Rust using [Dioxus](https://dioxuslabs.com), a Rust UI framework, which is where the "DX" comes from. Its release history:
+Mechvibes started as an Electron app. The Rust rewrite used [Dioxus](https://dioxuslabs.com), a Rust UI framework, which is where the "DX" comes from. Its release history:
 
 | Date | Release |
 | --- | --- |
-| 8 June 2025 | MechvibesDX 0.1.0 beta |
-| June 2025 | MechvibesDX 0.2 and 0.3 |
-| August to October 2026 | MechvibesDX 0.5.2 to 0.8.4 |
+| 8 June 2025 | DX 0.1.0 beta |
+| June 2025 | DX 0.2 and 0.3 |
+| August to October 2026 | DX 0.5.2 to 0.8.4 |
 | 30 October 2026 | Mechvibes 3.0.0 |
 | 24 November 2026 | Mechvibes 3.5.11, the latest at the time of writing |
 
-The repository that hosted MechvibesDX is now `hainguyents13/mechvibes`; the old `mechvibes-dx` address redirects there. The Electron version moved to `hainguyents13/mechvibes-electron`, which is archived and described as "no longer maintained."
+The repository that hosted the Rust rewrite is now `hainguyents13/mechvibes`; the old `mechvibes-dx` address redirects there. The Electron version moved to `hainguyents13/mechvibes-electron`, which is archived and described as "no longer maintained."
 
 The README states the relationship directly: "This is Mechvibes 3, the official Mechvibes app. It replaces Mechvibes 2 (the original Electron app) and MechvibesDX."
 
@@ -49,13 +49,13 @@ From its feature list:
 
 It runs on Windows (installer), Linux (`.deb` and AppImage) and macOS (`.dmg`).
 
-## Moving from MechvibesDX
+## Moving from DX to Mechvibes 3
 
 The README has a short section for this:
 
-- **Windows**: click **Update now** in MechvibesDX, or run the new installer. Settings and packs carry over. It says not to uninstall MechvibesDX first.
-- **Linux**: install the new `.deb`; it replaces MechvibesDX.
-- **macOS**: drag the new app to Applications and choose **Replace**. macOS may ask for Accessibility and Input Monitoring again. From 3.0.1, Mechvibes offers to move the old MechvibesDX app to the Trash.
+- **Windows**: click **Update now** in the DX app, or run the new installer. Settings and packs carry over. It says not to uninstall DX first.
+- **Linux**: install the new `.deb`; it replaces DX.
+- **macOS**: drag the new app to Applications and choose **Replace**. macOS may ask for Accessibility and Input Monitoring again. From 3.0.1, Mechvibes offers to move the old DX app to the Trash.
 
 On macOS, the app's bundle ID is still `com.hainguyents13.mechvibesdx`, which is why the README's permission reset commands use that name.
 
