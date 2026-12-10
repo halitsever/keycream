@@ -21,6 +21,12 @@ const blog: [string, string][] = [
   ['thocky-keyboard', 'What is thock?'],
   ['asmr-keyboard', 'ASMR keyboard sounds'],
 ]
+/** Blog posts carry their own cover from docs/public/blog/covers, every other page the site card. */
+function coverOf(url: string) {
+  const slug = url.match(/\/blog\/([^/]+?)(?:\.html)?$/)?.[1]
+  return slug ? `${site}blog/covers/${slug}.jpg` : `${site}og.png`
+}
+
 const halit = { '@type': 'Person', name: 'Halit Sever', url: 'https://halit.org' }
 const license = 'https://opensource.org/licenses/MIT'
 const author = { '@type': 'Person', name: 'Halit Sever', url: 'https://github.com/halitsever' }
@@ -67,9 +73,6 @@ export default defineConfigWithTheme<ThemeConfig>({
     ['meta', { name: 'theme-color', content: '#09090B' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'KeyCream' }],
-    ['meta', { property: 'og:image', content: `${site}og.png` }],
-    ['meta', { property: 'og:image:width', content: '1280' }],
-    ['meta', { property: 'og:image:height', content: '640' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)],
   ],
@@ -89,7 +92,7 @@ export default defineConfigWithTheme<ThemeConfig>({
           description: desc,
           url,
           mainEntityOfPage: url,
-          image: `${site}og.png`,
+          image: coverOf(url),
           inLanguage: 'en',
           datePublished: pageData.frontmatter.date,
           dateModified: pageData.frontmatter.date,
@@ -118,6 +121,9 @@ export default defineConfigWithTheme<ThemeConfig>({
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: pageData.frontmatter.layout === 'home' ? 'Mechanical keyboard sounds for Mac – KeyCream' : pageData.frontmatter.titleTemplate === false ? title : `${title} – KeyCream` }],
       ['meta', { property: 'og:description', content: desc }],
+      ['meta', { property: 'og:image', content: coverOf(url) }],
+      ['meta', { property: 'og:image:width', content: '1280' }],
+      ['meta', { property: 'og:image:height', content: coverOf(url).endsWith('.jpg') ? '720' : '640' }],
     )
   },
 
