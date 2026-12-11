@@ -1,11 +1,14 @@
 ---
-title: "Mechvibes Custom Sounds: How Sound Packs Work"
+title: "Mechvibes Custom Sounds: Add, Make and Fix Sound Packs"
 titleTemplate: false
-description: "How Mechvibes custom sound packs work: the folder, config.json in the classic V1 and new V2 formats, and adding a pack to Mechvibes 3 or KeyCream."
+description: "Add custom sounds to Mechvibes 3 from a ZIP or the library, make your own pack with config.json, and fix a pack that will not import or stays silent."
 date: 2026-11-28
+updated: 2026-12-11
 faq:
   - q: "How do I add custom sounds to Mechvibes?"
     a: "In Mechvibes 3, open Sound packs, pick the Keyboard or Mouse tab, click Add and select the pack's ZIP file. On Windows and Linux you can also click Install in Mechvibes on a pack's page in the mechvibes.com library."
+  - q: "Why won't my Mechvibes sound pack import?"
+    a: "Mechvibes 3 expects a ZIP with config.json at the top level, not inside a subfolder. The JSON has to be valid, definitions needs real key mappings, the audio file it names has to be in the ZIP, and no two files may share a name, even with different capital letters."
   - q: "What is in a Mechvibes sound pack?"
     a: "A folder with a config.json that names the pack and maps keys to sounds, one or more audio files (OGG, WAV, MP3 or FLAC), and optionally an icon.png."
   - q: "What is the difference between V1 and V2 Mechvibes packs?"
@@ -18,7 +21,7 @@ faq:
 
 <p class="post-meta">Halit Sever · 28 November 2026</p>
 
-A Mechvibes sound pack is a small folder: a recording of a keyboard and a file that says which part of the recording each key plays. Once you know the two formats, you can read, fix or make one by hand. This post explains both formats from the Mechvibes [README](https://github.com/hainguyents13/mechvibes) and its [V2 format guide](https://github.com/hainguyents13/mechvibes/blob/main/docs/soundpack-config-v2.md), checked on 28 November 2026, and shows how KeyCream reads the classic one.
+A Mechvibes sound pack is a small folder: a recording of a keyboard and a file that says which part of the recording each key plays. Once you know the two formats, you can read, fix or make one by hand. This post explains both formats from the Mechvibes [README](https://github.com/hainguyents13/mechvibes) and its [V2 format guide](https://github.com/hainguyents13/mechvibes/blob/main/docs/soundpack-config-v2.md), last checked on 11 December 2026 against Mechvibes 3.5.12, and shows how KeyCream reads the classic one.
 
 ## What is in a pack
 
@@ -86,12 +89,38 @@ You do not need to rewrite V1 packs for Mechvibes 3. When it loads one, it conve
 
 ## Adding a pack to Mechvibes 3
 
+The quickest route depends on where the pack comes from:
+
 - **From the library**: on [mechvibes.com/sound-packs](https://mechvibes.com/sound-packs), click **Install in Mechvibes** on a pack's page. This works on Windows and Linux. On macOS, download the ZIP instead.
 - **From a ZIP**: in the app, **Sound packs**, then the **Keyboard** or **Mouse** tab, **Add**, **Select file**.
 - **From a folder**: **Sound packs > Manage** opens the custom packs folder. Copy the folder in and click **Refresh**.
 - **Make one**: the [sound pack editor](https://editor.mechvibes.com) builds the config for you.
 
 Custom packs live in `~/Library/Application Support/Mechvibes/soundpacks/` on macOS, `~/.local/share/mechvibes/soundpacks/` on Linux and `%APPDATA%\Mechvibes\soundpacks\` on Windows.
+
+After adding a pack, star it on the **Sound packs** page and pick it on the **Home** page. Keyboard and mouse packs are chosen separately, each with its own volume.
+
+## Make a pack from your own recording
+
+1. Record the keyboard in a quiet room, one key at a time with a short pause between presses, and save it as OGG, WAV, MP3 or FLAC.
+2. Open the [sound pack editor](https://editor.mechvibes.com) in your browser and drop the recording in. A typing video (MP4 or WebM) works too; the editor uses its audio track.
+3. Pick one press on the waveform by dragging over it, or turn on **Auto detect** to highlight every press and click one. Select the keys it should play on and press **Apply**. Set **Plays on** to **Release** to add the sound a key makes coming up.
+4. Press **Preview** and type to hear it, then **Export** to get a ZIP with `config.json` already written, and add it to Mechvibes as above.
+5. By hand, note the start and end of each press in milliseconds in an audio editor such as Audacity and write them into `timing`. A second segment is the release sound: `"Space": { "timing": [[1200, 1290], [1310, 1380]] }`.
+
+The editor opens V2 packs only. To edit a classic V1 pack there, load it in Mechvibes 3 first: it rewrites the config as V2, and you can zip that folder for the editor.
+
+## Sound pack won't import or makes no sound
+
+The Mechvibes README lists what the importer checks. Most failed imports are one of these:
+
+- **`config.json` is in a subfolder.** Zipping the folder itself on macOS or Windows often puts everything one level down. Open the folder, select the files inside and zip those instead.
+- **Two files share a name.** Every file needs its own name, even across subfolders, and `Click.ogg` and `click.ogg` count as the same. Names Windows cannot use, such as `NUL.ogg` or a name ending in a dot, are refused.
+- **The JSON does not parse.** A trailing comma after the last key is a common cause. Run the file through any JSON validator.
+- **`definitions` is empty or wrong.** V2 key names are `KeyboardEvent.code` values such as `KeyA`, `Space` and `Enter`, not the characters themselves.
+- **The audio file is missing.** The name in `audio_file` (V2) or `sound` (V1) has to match a file in the ZIP exactly.
+
+If the pack imports but stays silent, check that **Enable all sounds** is on (`Ctrl+Alt+M` toggles it), that the pack is picked on the Home page and that its volume is above zero. On a Mac, sounds that only play while the Mechvibes window is in front mean Input Monitoring is missing: grant it, then quit and reopen the app.
 
 ## How KeyCream reads packs
 

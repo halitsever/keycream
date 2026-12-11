@@ -23,8 +23,8 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Cherry MX Brown](https://projects.halit.org/keycream/blog/cherry-mx-brown): the tactile switch without a click
 - [Keyboard switch types](https://projects.halit.org/keycream/blog/keyboard-switch-types): linear, tactile and clicky
 - [Cherry MX Red vs Brown vs Blue](https://projects.halit.org/keycream/blog/cherry-mx-red-vs-brown-vs-blue): three switches compared
-- [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): the V1 and V2 pack formats
-- [Is Mechvibes safe?](https://projects.halit.org/keycream/blog/is-mechvibes-safe): permissions, telemetry and how to check a keyboard sound app
+- [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): adding a pack to Mechvibes 3, making one in the editor, fixing a pack that will not import, and the V1 and V2 formats
+- [Is Mechvibes safe?](https://projects.halit.org/keycream/blog/is-mechvibes-safe): antivirus and SmartScreen warnings, official download sources, checking SHA256SUMS.txt, permissions and telemetry
 - [Cherry MX Blue](https://projects.halit.org/keycream/blog/cherry-mx-blue): the clicky switch, its click mechanism and specs
 - [Cherry MX Black](https://projects.halit.org/keycream/blog/cherry-mx-black): the heavy linear switch and how it differs from Red
 - [Clicky switches](https://projects.halit.org/keycream/blog/clicky-switches): how the click works and how it sounds
