@@ -34,12 +34,12 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>The classic three compared, spec by spec and sound by sound.</p>
   </li>
   <li>
-    <a href="./mechvibes-custom-sound-packs">Mechvibes custom sounds: how sound packs work</a>
-    <p>The V1 and V2 config formats, adding packs, and what KeyCream reads.</p>
+    <a href="./mechvibes-custom-sound-packs">Mechvibes custom sounds: add, make and fix sound packs</a>
+    <p>Adding a pack, making one from your own recording, fixing a pack that will not import, and the V1 and V2 formats.</p>
   </li>
   <li>
-    <a href="./is-mechvibes-safe">Is Mechvibes safe? Keyboard sound apps and privacy</a>
-    <p>What a keyboard sound app has to read, what Mechvibes sends, and how to check.</p>
+    <a href="./is-mechvibes-safe">Is Mechvibes safe? Virus warnings, safe download and privacy</a>
+    <p>Why antivirus and SmartScreen flag it, where to get it, checking the SHA-256 checksum, and what it sends.</p>
   </li>
   <li>
     <a href="./cherry-mx-blue">Cherry MX Blue: the clicky switch, explained</a>
