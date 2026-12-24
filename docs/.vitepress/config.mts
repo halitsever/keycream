@@ -92,7 +92,7 @@ export default defineConfigWithTheme<ThemeConfig>({
           image: `${site}og.png`,
           inLanguage: 'en',
           datePublished: pageData.frontmatter.date,
-          dateModified: pageData.frontmatter.date,
+          dateModified: pageData.frontmatter.updated ?? pageData.frontmatter.date,
           author: halit,
           publisher: halit,
         },
