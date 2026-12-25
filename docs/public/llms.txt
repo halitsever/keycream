@@ -26,9 +26,9 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): adding a pack to Mechvibes 3, making one in the editor, fixing a pack that will not import, and the V1 and V2 formats
 - [Is Mechvibes safe?](https://projects.halit.org/keycream/blog/is-mechvibes-safe): antivirus and SmartScreen warnings, official download sources, checking SHA256SUMS.txt, permissions and telemetry
 - [Cherry MX Blue](https://projects.halit.org/keycream/blog/cherry-mx-blue): the clicky switch, its click mechanism and specs
-- [Cherry MX Black](https://projects.halit.org/keycream/blog/cherry-mx-black): the heavy linear switch and how it differs from Red
+- [Cherry MX Black](https://projects.halit.org/keycream/blog/cherry-mx-black): the heavy linear switch, how it differs from Red, and the Silent Black and Clear-Top versions
 - [Clicky switches](https://projects.halit.org/keycream/blog/clicky-switches): how the click works and how it sounds
-- [Tactile vs linear switches](https://projects.halit.org/keycream/blog/tactile-vs-linear-switches): feel, sound and specs compared
+- [Tactile vs linear switches](https://projects.halit.org/keycream/blog/tactile-vs-linear-switches): feel, specs, use cases and a frequency measurement of six recordings
 - [Thocky keyboards](https://projects.halit.org/keycream/blog/thocky-keyboard): what thock means, how to make a keyboard sound deeper, and a frequency measurement of seven switch recordings
 - [ASMR keyboard sounds on a Mac](https://projects.halit.org/keycream/blog/asmr-keyboard): three ways to get the sound, and keeping it quiet
 

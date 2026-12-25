@@ -3,11 +3,16 @@ title: "Tactile vs Linear Switches: Feel, Sound and Specs"
 titleTemplate: false
 description: "Tactile vs linear switches compared: what the bump does, how each type sounds, Cherry's spec figures for MX Brown, Red and Black, and real recordings of both."
 date: 2026-11-28
+updated: 2026-12-25
 faq:
   - q: "What is the difference between tactile and linear switches?"
     a: "A linear switch moves straight down with the same smooth feel all the way. A tactile switch has a small bump partway down that you feel when the key registers. Neither makes a click; that is the third type, clicky."
   - q: "Are tactile switches louder than linear?"
     a: "Not by themselves. Without a click mechanism, most of the sound of both types comes from the key bottoming out and springing back. Keycaps, the case and how hard you type change the sound more than the bump does."
+  - q: "Do tactile and linear switches sound different?"
+    a: "Less than people expect. In our measurement of six recordings, the linear ones had half their sound energy below 1.9 to 2.4 kHz and the tactile ones below 2.2 to 2.8 kHz, so the two groups overlap. A clicky Cherry MX Blue was at 8.9 kHz."
+  - q: "Are linear switches better for gaming?"
+    a: "Linear is the common pick for games because nothing interrupts the stroke when you hold or repeat a key. Tactile switches work in games too. Cherry aims its MX2A Speed Silver, a linear switch with a shorter 1.2 mm pre-travel, at gaming."
   - q: "Are tactile or linear switches better for typing?"
     a: "It is a matter of preference. Some typists like the bump as a signal that the key registered; others prefer the smooth stroke of a linear switch. Trying both is the only reliable test."
   - q: "Are Cherry MX Brown switches tactile or linear?"
@@ -16,7 +21,7 @@ faq:
 
 # Tactile vs linear switches: what the bump changes
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · 28 November 2026, updated 25 December 2026</p>
 
 Most mechanical keyboard advice ends at "pick linear, tactile or clicky". Clicky is easy to recognize. The harder choice is between tactile and linear, because neither makes a click and both can sound alike. This post covers what the difference actually is, what Cherry's spec sheets say, and recordings of both types so you can hear it rather than read about it.
 
@@ -58,7 +63,24 @@ All three share the same travel. What changes is the spring and whether the forc
 
 Without a click mechanism, both types make most of their noise in the same two places: the stem hitting the bottom and the key springing back. So a tactile and a linear switch in the same keyboard can sound very close. What changes is rhythm: on a tactile switch the bump slightly changes how and when your finger bottoms out.
 
-Keycaps, the case, foam and lubrication change the sound more than the switch type does, which is why the same switch sounds different in two keyboards. [Creamy keyboard sound](/blog/creamy-keyboard-sound) covers those parts.
+Keycaps, the case, foam and lubrication all shape the sound too, which is why the same switch sounds different in two keyboards. [Creamy keyboard sound](/blog/creamy-keyboard-sound) covers those parts.
+
+## The sound difference, measured
+
+We ran the six linear and tactile recordings KeyCream ships through a frequency analysis, all typing the same phrase. The lower the first number, the deeper the recording sounds.
+
+| Recording | Type | Half the energy is below | Share above 2 kHz |
+| --- | --- | --- | --- |
+| Cherry MX Red | linear | 1.9 kHz | 49% |
+| Everglide Crystal Purple | tactile | 2.2 kHz | 53% |
+| NovelKeys Cream | linear | 2.3 kHz | 57% |
+| Cherry MX Black | linear | 2.4 kHz | 78% |
+| Everglide Oreo | tactile | 2.5 kHz | 53% |
+| Cherry MX Brown | tactile | 2.8 kHz | 76% |
+
+The two types are mixed together. The linear recordings lean a little lower, but a tactile one sits in second place, and the two Cherry linears, Red and Black, are further apart than Black and Brown are. For scale, the clicky Cherry MX Blue measures 8.9 kHz.
+
+So if sound is what you care about, the type tells you one thing for certain: neither has a click. These are recordings and not lab tests, and we don't know which keyboard or microphone was used for each. [Thocky keyboards](/blog/thocky-keyboard) has all seven recordings and the script behind the numbers.
 
 ## Which one to choose
 
@@ -68,6 +90,12 @@ Keycaps, the case, foam and lubrication change the sound more than the switch ty
 | Want a smooth, even stroke | Linear, such as MX Red |
 | Rest your fingers heavily on the keys | A heavier linear such as [MX Black](/blog/cherry-mx-black), or a tactile |
 | Want a click as well as a bump | [Clicky](/blog/clicky-switches), such as MX Blue |
+
+**For gaming**, linear is the common pick, because nothing interrupts the stroke when you hold a key or tap it quickly. Some linears also register earlier: Cherry lists its [MX2A Speed Silver](https://www.cherry.de/en-gb/product/mx2a-speed-silver) at 1.2 mm pre-travel, against 2.0 mm for the Red.
+
+**For long typing**, it depends on whether you use the bump. If you press every key to the bottom anyway, you may barely notice it. If you type lightly, it tells you when you can let go.
+
+**For a shared office**, the switch to avoid is a clicky one. Between tactile and linear, look for a silent version instead of choosing by type. Cherry's [MX2A Silent Red](https://www.cherry.de/en-gb/product/mx2a-silent-red), for example, has damping built into the stem, with 45 cN force and a slightly shorter 3.7 mm travel.
 
 The recordings give you the sound. For the feel there is no substitute for pressing the switches, for example with a switch tester.
 
