@@ -18,7 +18,7 @@ const blog: [string, string][] = [
   ['cherry-mx-black', 'Cherry MX Black'],
   ['clicky-switches', 'Clicky switches'],
   ['tactile-vs-linear-switches', 'Tactile vs linear'],
-  ['thocky-keyboard', 'What is thock?'],
+  ['thocky-keyboard', 'Thocky keyboards'],
   ['asmr-keyboard', 'ASMR keyboard sounds'],
 ]
 const halit = { '@type': 'Person', name: 'Halit Sever', url: 'https://halit.org' }
