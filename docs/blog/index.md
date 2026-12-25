@@ -58,8 +58,8 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>Feel, sound and Cherry's figures, with recordings of both.</p>
   </li>
   <li>
-    <a href="./thocky-keyboard">What is thock? Thocky and clacky keyboards</a>
-    <p>What the words mean, what changes the sound, and three recordings.</p>
+    <a href="./thocky-keyboard">Thocky keyboards: what thock means and how to get it</a>
+    <p>What the words mean, how to make a keyboard sound deeper, and seven switch recordings measured.</p>
   </li>
   <li>
     <a href="./asmr-keyboard">ASMR keyboard sounds on a Mac</a>

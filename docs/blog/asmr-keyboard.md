@@ -70,7 +70,7 @@ KeyCream isn't the only option. Mechvibes runs on Windows, macOS and Linux and c
 
 ## Related
 
-- [What is thock?](/blog/thocky-keyboard): thocky, clacky and creamy explained
+- [Thocky keyboards](/blog/thocky-keyboard): how to get the deeper sound, with seven recordings measured
 - [Keyboard switch types](/blog/keyboard-switch-types): linear, tactile and clicky
 - [Switch sound board](/sounds): type on all seven recordings
 - [Installation](/guide/installation): download KeyCream and allow keyboard access
