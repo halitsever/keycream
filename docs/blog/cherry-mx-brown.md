@@ -67,7 +67,7 @@ Both travel the same distance, and neither clicks. What changes is the bump.
 | Registers at | 2.0 mm | 2.0 mm |
 | Our recording | deeper | brighter |
 
-Choose brown if you want to feel when a key registers. Choose red if you want nothing in the way. [Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue) adds the blue to the comparison.
+Choose brown if you want to feel when a key registers. Choose red if you want nothing in the way. [Red vs brown switches](/blog/cherry-mx-red-vs-brown-vs-blue) has a blind test and helps you choose.
 
 ## Cherry MX Brown specs
 

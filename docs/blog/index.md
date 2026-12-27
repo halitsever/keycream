@@ -30,7 +30,7 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>The three types with a recording of each.</p>
   </li>
   <li>
-    <a href="./cherry-mx-red-vs-brown-vs-blue">Cherry MX Red vs Brown vs Blue: hear the difference</a>
+    <a href="./cherry-mx-red-vs-brown-vs-blue">Red vs brown switches: hear both and take a blind test</a>
     <p>The classic three compared, spec by spec and sound by sound.</p>
   </li>
   <li>
