@@ -48,7 +48,7 @@ Bazı tuşlar hiçbir web sayfasında görünmez. Dizüstündeki **Fn** tuşu ç
 
 Süre, ilk harfi yazdığınızda başlar. Her kelimeden sonra boşluğa basın. Kelime harfi harfine doğruysa sayılır, düzeltme yapmak için boşluğa basmadan önce silebilirsiniz. Sonuçta dakikadaki **doğru kelime** sayısını, doğruluk oranınızı ve yanlış yazdığınız kelimeleri görürsünüz.
 
-Kelimeler her denemede karışık gelir, yani ezberlenmiş bir metinle sonucunuz yükselmez. Gelişiminizi izlemek için hep aynı süreyi seçin.
+Kelimeler her denemede karışık gelir, yani ezberlenmiş bir metinle sonucunuz yükselmez. Gelişiminizi izlemek için hep aynı süreyi seçin. Tuşların yerini daha öğrenmediyseniz önce [F ve Q klavye çalışma dersleriyle](/tr/klavye-calisma) başlayın.
 
 ### Kâtiplik sınavına hazırlananlar için
 

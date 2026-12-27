@@ -5,6 +5,7 @@ import './styles/prose.css'
 import Layout from './Layout.vue'
 import DownloadButton from './components/DownloadButton.vue'
 import Faq from './components/Faq.vue'
+import KlavyeCalisma from './components/KlavyeCalisma.vue'
 import KlavyeTesti from './components/KlavyeTesti.vue'
 import PackSample from './components/PackSample.vue'
 import SoundBoard from './components/SoundBoard.vue'
@@ -14,6 +15,7 @@ export default {
   enhanceApp({ app }) {
     app.component('DownloadButton', DownloadButton)
     app.component('Faq', Faq)
+    app.component('KlavyeCalisma', KlavyeCalisma)
     app.component('KlavyeTesti', KlavyeTesti)
     app.component('PackSample', PackSample)
     app.component('SoundBoard', SoundBoard)
