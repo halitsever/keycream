@@ -145,4 +145,4 @@ The full example configs are on [Sound packs](/guide/sound-packs#adding-your-own
 - [Mechvibes DX](/blog/mechvibes-dx): what it was and what Mechvibes 3 changed
 - [Is Mechvibes safe?](/blog/is-mechvibes-safe): permissions and data for both apps
 - [Sound packs](/guide/sound-packs): KeyCream's packs and credits
-- [Keyboard switch sounds](/sounds): hear every bundled pack
+- [Keyboard sound test](/sounds): hear every bundled pack

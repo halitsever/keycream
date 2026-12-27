@@ -75,5 +75,5 @@ Magnetic (Hall effect) switches are a separate category that comes up in the sam
 - [Cherry MX Brown](/blog/cherry-mx-brown): the tactile switch in the same family
 - [Cherry MX Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue): three switches, three sounds
 - [Creamy keyboard switches](/blog/creamy-keyboard-sound): eight of them compared, most of them linear
-- [Keyboard switch sounds](/sounds): type on all seven recordings
+- [Keyboard sound test](/sounds): type on all seven recordings
 - [Cherry MX Black](/blog/cherry-mx-black): the heavier of the two, in detail

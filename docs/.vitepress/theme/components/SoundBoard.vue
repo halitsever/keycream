@@ -9,12 +9,21 @@ type Clip = { start: number; length: number; gain: number }
 const selected = ref(packs.find((p) => p.id === 'CherryMX-brown-pbt')?.id ?? packs[0].id)
 const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
 const text = ref('')
+const playing = ref(false)
+
+/** Blind test: the hidden pack plays until the visitor names it. */
+const hidden = ref<string | null>(null)
+const guess = ref<string | null>(null)
+const score = ref({ right: 0, rounds: 0 })
+const active = () => hidden.value ?? selected.value
+const nameOf = (id: string | null) => packs.find((p) => p.id === id)?.name
 
 let context: AudioContext | null = null
 let master: GainNode | null = null
 const loaded = new Map<string, { buffer: AudioBuffer; clips: Map<string, Clip> }>()
 const loading = new Map<string, Promise<void>>()
 let lastKeydown = 0
+let sentence: { sources: AudioBufferSourceNode[]; timer: number } | null = null
 
 /** Letters only: the sprites hold letters, space, return, delete and shift. */
 const letterScan: Record<string, string> = {}
@@ -71,33 +80,97 @@ function load(id: string) {
   return job
 }
 
-async function select(id: string) {
-  selected.value = id
+async function prepare(id: string) {
   status.value = 'loading'
   try {
     await load(id)
-    if (selected.value === id) status.value = 'ready'
+    if (active() === id) status.value = 'ready'
   } catch {
-    if (selected.value === id) status.value = 'error'
+    if (active() === id) status.value = 'error'
   }
 }
 
+function select(id: string) {
+  stopSentence()
+  hidden.value = null
+  guess.value = null
+  selected.value = id
+  return prepare(id)
+}
+
+function stopSentence() {
+  if (!sentence) return
+  window.clearTimeout(sentence.timer)
+  for (const source of sentence.sources) source.stop()
+  sentence = null
+  playing.value = false
+}
+
+/** Types a sentence by itself, with slightly uneven gaps like a real typist. */
+async function playSentence() {
+  if (playing.value) return stopSentence()
+  const id = active()
+  ensureContext()
+  await prepare(id)
+  const pack = loaded.get(id)
+  if (!pack || !context || active() !== id || playing.value) return
+  const sources: AudioBufferSourceNode[] = []
+  let at = context.currentTime + 0.05
+  for (const char of 'the quick brown fox jumps over the lazy dog') {
+    const clip = pack.clips.get(char === ' ' ? '57' : letterScan[char])
+    if (clip) sources.push(startClip(pack.buffer, clip, at))
+    at += 0.09 + Math.random() * 0.06
+  }
+  const timer = window.setTimeout(stopSentence, (at - context.currentTime + 0.3) * 1000)
+  sentence = { sources, timer }
+  playing.value = true
+}
+
+function newRound() {
+  stopSentence()
+  const others = packs.filter((p) => p.id !== hidden.value)
+  hidden.value = others[Math.floor(Math.random() * others.length)].id
+  guess.value = null
+  void playSentence()
+}
+
+function answer(id: string) {
+  if (guess.value) return
+  guess.value = id
+  score.value.rounds++
+  if (id === hidden.value) score.value.right++
+}
+
+function choose(id: string) {
+  if (hidden.value) answer(id)
+  else void select(id)
+}
+
+function leaveTest() {
+  score.value = { right: 0, rounds: 0 }
+  void select(selected.value)
+}
+
+function startClip(buffer: AudioBuffer, clip: Clip, when = 0) {
+  const source = context!.createBufferSource()
+  const gain = context!.createGain()
+  gain.gain.value = clip.gain
+  source.buffer = buffer
+  source.connect(gain).connect(master!)
+  source.start(when, clip.start, clip.length)
+  return source
+}
+
 function play(scan: string | undefined) {
-  const id = selected.value
+  const id = active()
   const pack = loaded.get(id)
   if (!pack) {
-    void select(id)
+    void prepare(id)
     return
   }
   if (!context || !master) return
   const clip = (scan && pack.clips.get(scan)) || pack.clips.get(fallbackKeys[Math.floor(Math.random() * fallbackKeys.length)])
-  if (!clip) return
-  const source = context.createBufferSource()
-  const gain = context.createGain()
-  gain.gain.value = clip.gain
-  source.buffer = pack.buffer
-  source.connect(gain).connect(master)
-  source.start(0, clip.start, clip.length)
+  if (clip) startClip(pack.buffer, clip)
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -119,6 +192,7 @@ function onInput(event: Event) {
 }
 
 onBeforeUnmount(() => {
+  stopSentence()
   void context?.close()
   context = null
 })
@@ -127,23 +201,37 @@ onBeforeUnmount(() => {
 <template>
   <div class="board">
     <fieldset class="packs">
-      <legend>Switch</legend>
+      <legend>{{ hidden ? 'Which switch is playing?' : 'Switch' }}</legend>
       <button
         v-for="pack in packs"
         :key="pack.id"
         type="button"
         class="chip"
-        :class="{ on: selected === pack.id }"
-        :aria-pressed="selected === pack.id"
-        @click="select(pack.id)"
+        :class="{ on: hidden ? guess && hidden === pack.id : selected === pack.id, wrong: guess === pack.id && guess !== hidden }"
+        :aria-pressed="hidden ? guess === pack.id : selected === pack.id"
+        :disabled="!!guess"
+        @click="choose(pack.id)"
       >
         <span class="dot" :style="{ background: pack.stem }" aria-hidden="true"></span>
         {{ pack.name }}
         <span class="feel">{{ pack.feel }}</span>
       </button>
     </fieldset>
+    <div class="actions">
+      <button type="button" class="action" @click="playSentence">{{ playing ? 'Stop' : hidden ? 'Play it again' : 'Play a sentence' }}</button>
+      <button v-if="!hidden" type="button" class="action" @click="newRound">Blind test</button>
+      <template v-else>
+        <button v-if="guess" type="button" class="action" @click="newRound">Next switch</button>
+        <button type="button" class="action" @click="leaveTest">End test</button>
+      </template>
+    </div>
+    <p v-if="hidden" class="result" role="status" aria-live="polite">
+      <template v-if="!guess">Listen, type if you like, then pick a switch above.</template>
+      <template v-else-if="guess === hidden">Right, that was {{ nameOf(hidden) }}. {{ score.right }} of {{ score.rounds }} so far.</template>
+      <template v-else>That was {{ nameOf(hidden) }}, not {{ nameOf(guess) }}. {{ score.right }} of {{ score.rounds }} so far.</template>
+    </p>
     <label class="pad">
-      <span class="pad-label">Type here to hear {{ packs.find((p) => p.id === selected)?.name }}</span>
+      <span class="pad-label">Type here to hear {{ hidden ? 'the hidden switch' : nameOf(selected) }}</span>
       <textarea v-model="text" rows="4" spellcheck="false" autocomplete="off" placeholder="The quick brown fox jumps over the lazy dog" @keydown="onKeydown" @input="onInput"></textarea>
     </label>
     <p class="status" role="status" aria-live="polite">
@@ -204,6 +292,44 @@ onBeforeUnmount(() => {
 
 .chip.on {
   box-shadow: inset 0 0 0 1.5px var(--zinc-50);
+}
+
+.chip.wrong {
+  box-shadow: inset 0 0 0 1.5px #e5675f;
+}
+
+.chip:disabled {
+  cursor: default;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1rem;
+}
+
+.action {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #18181b;
+  background: var(--zinc-50);
+  cursor: pointer;
+}
+
+.action + .action {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.result {
+  margin: 0 0 1rem;
 }
 
 .dot {

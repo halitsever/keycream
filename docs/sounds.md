@@ -1,8 +1,10 @@
 ---
-title: "Keyboard Switch Sounds: Type on 7 Real Switches"
+title: "Keyboard Sound Test: Hear 7 Real Switches as You Type"
 titleTemplate: false
-description: "Hear keyboard switch sounds as you type: Cherry MX Brown, Red, Black and Blue, NovelKeys Cream and two Everglide switches, from real recordings."
+description: "Free keyboard sound test in your browser. Type to hear Cherry MX Brown, Red, Black, Blue and three more real switches, then try to name them blind."
 faq:
+  - q: "How do I test keyboard switch sounds online?"
+    a: "Pick a switch on this page and type in the box, or press Play a sentence to hear it without typing. Blind test hides the name, so you can check whether you really hear the difference between two switches."
   - q: "What does a brown keyboard switch sound like?"
     a: "A brown switch such as Cherry MX Brown is tactile without a click, so its sound comes mostly from the key bottoming out and returning. Pick Cherry MX Brown on this page and type to hear KeyCream's recording of it."
   - q: "Are these real keyboard recordings?"
@@ -13,11 +15,17 @@ faq:
     a: "Yes. KeyCream is a free, open-source menu bar app for macOS 14 or later that plays the selected switch for every key you press in any app."
 ---
 
-# Keyboard switch sounds
+# Keyboard sound test
 
-Pick a switch and type in the box. Every key plays a recording of a real mechanical switch, the same recordings the [KeyCream](/) app plays on a Mac. Sound starts with your first key press; each switch downloads once, about half a megabyte.
+Pick a switch and type in the box, or press **Play a sentence** and just listen. Every key plays a recording of a real mechanical switch, the same recordings the [KeyCream](/) app plays on a Mac. Sound starts with your first key press; each switch downloads once, about half a megabyte.
 
 <SoundBoard />
+
+## Take the blind test
+
+**Blind test** plays a sentence on a hidden switch and asks you to name it. You can type on it too before you answer, and it keeps your score until you end the test. Before you pay extra for one linear over another, see whether you can tell Cherry MX Red from Black without the label.
+
+Two things decide how a switch sounds on your desk that no online test can copy: the case and plate of your keyboard, and the keycaps. Use the page to compare switches with each other, not to predict the exact sound of a finished board.
 
 ## The seven switches
 
