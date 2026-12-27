@@ -14,6 +14,7 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Building from source](https://projects.halit.org/keycream/guide/building): build script options, releases and the website
 - [KeyCream vs Klack vs Mechvibes](https://projects.halit.org/keycream/guide/keycream-vs-klack-vs-mechvibes): price, sound packs, platforms and where each app is stronger, checked 18 November 2026
 - [Keyboard sound test](https://projects.halit.org/keycream/sounds): type in the browser and hear all seven bundled recordings, or name them in a blind test
+- [Klavye testi (Turkish)](https://projects.halit.org/keycream/tr/klavye-testi): key test that finds dead and double-pressing keys, plus a 1, 3 or 5 minute Turkish typing speed test
 
 ## Blog
 
