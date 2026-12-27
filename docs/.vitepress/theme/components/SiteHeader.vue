@@ -163,6 +163,13 @@ watch(() => route.path, () => requestAnimationFrame(update))
   }
 }
 
+/* The Turkish labels are too wide for a phone, and the page menu below lists the same pages. */
+@media (max-width: 640px) {
+  .l:lang(tr) {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
   .brand span {
     display: none;

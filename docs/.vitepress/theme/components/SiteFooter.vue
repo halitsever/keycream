@@ -25,6 +25,7 @@ const repoUrl = `https://github.com/${theme.value.repo}`
         <a :href="`${repoUrl}/issues`">Issues</a>
         <a :href="repoUrl">GitHub</a>
         <a :href="withBase('/tr/klavye-testi')" lang="tr" hreflang="tr">Klavye testi</a>
+        <a :href="withBase('/tr/klavye-calisma')" lang="tr" hreflang="tr">Klavye çalışma</a>
       </nav>
     </div>
   </footer>

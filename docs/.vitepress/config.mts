@@ -56,6 +56,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       themeConfig: {
         nav: [
           { text: 'Klavye testi', link: '/tr/klavye-testi' },
+          { text: 'Klavye çalışma', link: '/tr/klavye-calisma' },
           { text: 'Ses testi', link: '/sounds' },
         ],
         sidebar: [
@@ -63,6 +64,7 @@ export default defineConfigWithTheme<ThemeConfig>({
             text: 'Araçlar',
             items: [
               { text: 'Klavye testi', link: '/tr/klavye-testi' },
+              { text: 'Klavye çalışma', link: '/tr/klavye-calisma' },
               { text: 'Switch ses testi (İngilizce)', link: '/sounds' },
             ],
           },
