@@ -58,7 +58,7 @@ const questions = [
   {
     q: 'How is KeyCream different from Klack and Mechvibes?',
     a: 'Klack is a paid Mac app that records each switch in over 100 audio files. Mechvibes is free, runs on Windows and Linux too, and has a large library of community sound packs. KeyCream is free and made only for the Mac menu bar.',
-    link: { text: 'Compare them side by side', href: '/guide/keycream-vs-klack-vs-mechvibes' },
+    link: { text: 'Free Klack alternatives compared', href: '/guide/keycream-vs-klack-vs-mechvibes' },
   },
   {
     q: 'It went quiet after an update. What happened?',

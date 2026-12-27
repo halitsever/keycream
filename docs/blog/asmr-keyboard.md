@@ -62,7 +62,7 @@ All three are described in [Using KeyCream](/guide/usage). The app needs the Inp
 
 ## Other apps
 
-KeyCream isn't the only option. Mechvibes runs on Windows, macOS and Linux and can load custom packs, and Klack is a paid Mac app. [KeyCream vs Klack vs Mechvibes](/guide/keycream-vs-klack-vs-mechvibes) compares them.
+KeyCream isn't the only option. Mechvibes runs on Windows, macOS and Linux and can load custom packs, and Klack is a paid Mac app. [Free Klack alternatives](/guide/keycream-vs-klack-vs-mechvibes) compares five free ones.
 
 ## FAQ
 

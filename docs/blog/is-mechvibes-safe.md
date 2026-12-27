@@ -125,5 +125,5 @@ The details, including every setting it saves, are on the [Privacy](/guide/priva
 
 - [Mechvibes DX](/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3
 - [Mechvibes custom sounds](/blog/mechvibes-custom-sound-packs): what is inside a sound pack
-- [KeyCream vs Klack vs Mechvibes](/guide/keycream-vs-klack-vs-mechvibes): the three apps compared
+- [Free Klack alternatives](/guide/keycream-vs-klack-vs-mechvibes): five keyboard sound apps for the Mac compared
 - [Installation](/guide/installation): granting Input Monitoring to KeyCream
