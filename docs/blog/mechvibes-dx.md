@@ -91,5 +91,5 @@ What KeyCream does not do, so you can decide: no mouse sounds, no key-release so
 
 - [Is Mechvibes safe?](/blog/is-mechvibes-safe): permissions, telemetry and what each app reads
 - [Mechvibes custom sounds](/blog/mechvibes-custom-sound-packs): how sound packs work, V1 and V2
-- [Keyboard switch sounds](/sounds): try all seven packs in the browser
+- [Keyboard sound test](/sounds): try all seven packs in the browser
 - [Installation](/guide/installation): KeyCream in about a minute

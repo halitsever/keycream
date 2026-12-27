@@ -124,6 +124,6 @@ A laptop keyboard will not sound creamy, and no software changes how it feels. W
 
 - [Linear switches: Cherry MX Red and Black](/blog/linear-keyboard-switches): two more linears to compare
 - [Keyboard switch types](/blog/keyboard-switch-types): linear, tactile and clicky
-- [Keyboard switch sounds](/sounds): all seven recordings, typed live
+- [Keyboard sound test](/sounds): all seven recordings, typed live
 - [Sound packs](/guide/sound-packs): where KeyCream's recordings come from
 - [Thocky keyboards](/blog/thocky-keyboard): the deeper cousin of creamy, with seven recordings measured

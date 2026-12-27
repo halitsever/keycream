@@ -72,4 +72,4 @@ People who like a clear signal for every keystroke, and people who simply like t
 - [Cherry MX Blue](/blog/cherry-mx-blue): the classic clicky switch, with Cherry's specs
 - [Tactile vs linear switches](/blog/tactile-vs-linear-switches): the other two types compared
 - [Keyboard switch types](/blog/keyboard-switch-types): all three with a recording each
-- [Switch sound board](/sounds): type on all seven recordings
+- [Keyboard sound test](/sounds): type on all seven recordings

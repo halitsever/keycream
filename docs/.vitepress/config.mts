@@ -179,7 +179,7 @@ export default defineConfigWithTheme<ThemeConfig>({
         text: 'Compare',
         items: [
           { text: 'KeyCream vs Klack vs Mechvibes', link: '/guide/keycream-vs-klack-vs-mechvibes' },
-          { text: 'Keyboard switch sounds', link: '/sounds' },
+          { text: 'Keyboard sound test', link: '/sounds' },
         ],
       },
     ],
@@ -188,7 +188,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       {
         text: 'KeyCream',
         items: [
-          { text: 'Keyboard switch sounds', link: '/sounds' },
+          { text: 'Keyboard sound test', link: '/sounds' },
           { text: 'Sound packs', link: '/guide/sound-packs' },
           { text: 'Installation', link: '/guide/installation' },
         ],

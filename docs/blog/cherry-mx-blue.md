@@ -77,4 +77,4 @@ KeyCream plays this exact recording for every key you press on a Mac keyboard, w
 - [Clicky switches](/blog/clicky-switches): how the click works and which switches have one
 - [Cherry MX Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue): the three classic switches compared
 - [Cherry MX Brown](/blog/cherry-mx-brown): the same bump without the click
-- [Switch sound board](/sounds): type on all seven recordings
+- [Keyboard sound test](/sounds): type on all seven recordings

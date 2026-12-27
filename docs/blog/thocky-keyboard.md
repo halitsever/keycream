@@ -114,4 +114,4 @@ If you type on a MacBook or a Magic Keyboard, the keys stay what they are. What 
 - [Creamy keyboard switches](/blog/creamy-keyboard-sound): the other word people use for a soft sound
 - [Tactile vs linear switches](/blog/tactile-vs-linear-switches): two quiet switch types compared
 - [Keyboard switch types](/blog/keyboard-switch-types): linear, tactile and clicky
-- [Switch sound board](/sounds): type on all seven recordings
+- [Keyboard sound test](/sounds): type on all seven recordings

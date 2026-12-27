@@ -106,4 +106,4 @@ KeyCream plays this recording for every key you press on a Mac. Pick **Cherry MX
 - [Tactile vs linear switches](/blog/tactile-vs-linear-switches): the bump, and what it does to the sound
 - [Keyboard switch types](/blog/keyboard-switch-types): linear, tactile and clicky
 - [Thocky keyboards](/blog/thocky-keyboard): all seven recordings measured, from deep to bright
-- [Switch sound board](/sounds): type on all seven recordings
+- [Keyboard sound test](/sounds): type on all seven recordings
