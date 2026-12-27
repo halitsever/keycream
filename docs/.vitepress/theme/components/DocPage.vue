@@ -3,7 +3,8 @@ import { computed, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import type { ThemeConfig } from '../types'
 
-const { theme, page } = useData<ThemeConfig>()
+const { theme, page, lang } = useData<ThemeConfig>()
+const tr = computed(() => lang.value === 'tr')
 const route = useRoute()
 const menuOpen = ref(false)
 
@@ -15,7 +16,7 @@ const links = computed(() => groups.value.flatMap((group) => group.items))
 const index = computed(() => links.value.findIndex((item) => isActive(item.link)))
 const previous = computed(() => (index.value > 0 ? links.value[index.value - 1] : null))
 const next = computed(() => (index.value >= 0 && index.value < links.value.length - 1 ? links.value[index.value + 1] : null))
-const current = computed(() => links.value[index.value]?.text ?? 'Contents')
+const current = computed(() => links.value[index.value]?.text ?? (tr.value ? 'İçindekiler' : 'Contents'))
 const editUrl = computed(() => `https://github.com/${theme.value.repo}/edit/main/docs/${page.value.relativePath}`)
 
 watch(() => route.path, () => (menuOpen.value = false))
@@ -46,14 +47,14 @@ watch(() => route.path, () => (menuOpen.value = false))
       <Content class="prose" />
 
       <footer class="article-footer">
-        <a class="edit" :href="editUrl" target="_blank" rel="noopener">Edit this page on GitHub</a>
+        <a class="edit" :href="editUrl" target="_blank" rel="noopener">{{ tr ? "Bu sayfayı GitHub'da düzenle" : 'Edit this page on GitHub' }}</a>
         <nav class="pager" aria-label="Pages">
           <a v-if="previous" class="pager-link" :href="withBase(previous.link)">
-            <span class="pager-label">Previous</span>
+            <span class="pager-label">{{ tr ? 'Önceki' : 'Previous' }}</span>
             {{ previous.text }}
           </a>
           <a v-if="next" class="pager-link next" :href="withBase(next.link)">
-            <span class="pager-label">Next</span>
+            <span class="pager-label">{{ tr ? 'Sonraki' : 'Next' }}</span>
             {{ next.text }}
           </a>
         </nav>

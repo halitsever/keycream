@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
-import { withBase } from 'vitepress'
+import { useSwitchSound, letterScan } from '../composables/useSwitchSound'
 import { packs } from '../data/packs'
 import { scanCodes } from '../data/keymap'
 
-type Clip = { start: number; length: number; gain: number }
+const sound = useSwitchSound()
 
 const selected = ref(packs.find((p) => p.id === 'CherryMX-brown-pbt')?.id ?? packs[0].id)
 const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
@@ -18,72 +18,13 @@ const score = ref({ right: 0, rounds: 0 })
 const active = () => hidden.value ?? selected.value
 const nameOf = (id: string | null) => packs.find((p) => p.id === id)?.name
 
-let context: AudioContext | null = null
-let master: GainNode | null = null
-const loaded = new Map<string, { buffer: AudioBuffer; clips: Map<string, Clip> }>()
-const loading = new Map<string, Promise<void>>()
 let lastKeydown = 0
 let sentence: { sources: AudioBufferSourceNode[]; timer: number } | null = null
-
-/** Letters only: the sprites hold letters, space, return, delete and shift. */
-const letterScan: Record<string, string> = {}
-for (const [code, scan] of Object.entries(scanCodes)) if (code.startsWith('Key')) letterScan[code.slice(3).toLowerCase()] = scan
-const fallbackKeys = Object.values(letterScan)
-
-/** Same leveling as the app and the home page demo, so no key jumps out. */
-function levelGain(samples: Float32Array) {
-  let sum = 0
-  let peak = 0
-  for (const value of samples) {
-    sum += value * value
-    peak = Math.max(peak, Math.abs(value))
-  }
-  const rms = Math.sqrt(sum / samples.length)
-  if (rms < 1e-4 || peak < 1e-4) return 1
-  return Math.min(Math.max(Math.min(0.04 / rms, 0.92 / peak), 0.05), 8)
-}
-
-/** Browsers allow audio only after a user gesture, so the context starts on the first key or click. */
-function ensureContext() {
-  if (!context) {
-    context = new AudioContext()
-    master = context.createGain()
-    master.gain.value = 0.7
-    master.connect(context.destination)
-  }
-  if (context.state === 'suspended') void context.resume()
-  return context
-}
-
-function load(id: string) {
-  if (loaded.has(id)) return Promise.resolve()
-  let job = loading.get(id)
-  if (!job) {
-    job = (async () => {
-      const ctx = ensureContext()
-      const [map, data] = await Promise.all([
-        fetch(withBase(`/sounds/${id}.json`)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-        fetch(withBase(`/sounds/${id}.wav`)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))),
-      ])
-      const buffer = await ctx.decodeAudioData(data)
-      const channel = buffer.getChannelData(0)
-      const clips = new Map<string, Clip>()
-      for (const [scan, [startMs, lengthMs]] of Object.entries(map as Record<string, [number, number]>)) {
-        const from = Math.floor((startMs / 1000) * buffer.sampleRate)
-        const to = from + Math.floor((lengthMs / 1000) * buffer.sampleRate)
-        clips.set(scan, { start: startMs / 1000, length: lengthMs / 1000, gain: levelGain(channel.subarray(from, to)) })
-      }
-      loaded.set(id, { buffer, clips })
-    })().finally(() => loading.delete(id))
-    loading.set(id, job)
-  }
-  return job
-}
 
 async function prepare(id: string) {
   status.value = 'loading'
   try {
-    await load(id)
+    await sound.load(id)
     if (active() === id) status.value = 'ready'
   } catch {
     if (active() === id) status.value = 'error'
@@ -110,15 +51,14 @@ function stopSentence() {
 async function playSentence() {
   if (playing.value) return stopSentence()
   const id = active()
-  ensureContext()
+  const context = sound.ensureContext()
   await prepare(id)
-  const pack = loaded.get(id)
-  if (!pack || !context || active() !== id || playing.value) return
+  if (!sound.isLoaded(id) || active() !== id || playing.value) return
   const sources: AudioBufferSourceNode[] = []
   let at = context.currentTime + 0.05
   for (const char of 'the quick brown fox jumps over the lazy dog') {
-    const clip = pack.clips.get(char === ' ' ? '57' : letterScan[char])
-    if (clip) sources.push(startClip(pack.buffer, clip, at))
+    const source = sound.play(id, char === ' ' ? '57' : letterScan[char], at)
+    if (source) sources.push(source)
     at += 0.09 + Math.random() * 0.06
   }
   const timer = window.setTimeout(stopSentence, (at - context.currentTime + 0.3) * 1000)
@@ -151,26 +91,10 @@ function leaveTest() {
   void select(selected.value)
 }
 
-function startClip(buffer: AudioBuffer, clip: Clip, when = 0) {
-  const source = context!.createBufferSource()
-  const gain = context!.createGain()
-  gain.gain.value = clip.gain
-  source.buffer = buffer
-  source.connect(gain).connect(master!)
-  source.start(when, clip.start, clip.length)
-  return source
-}
-
-function play(scan: string | undefined) {
+function play(scan?: string) {
   const id = active()
-  const pack = loaded.get(id)
-  if (!pack) {
-    void prepare(id)
-    return
-  }
-  if (!context || !master) return
-  const clip = (scan && pack.clips.get(scan)) || pack.clips.get(fallbackKeys[Math.floor(Math.random() * fallbackKeys.length)])
-  if (clip) startClip(pack.buffer, clip)
+  if (sound.isLoaded(id)) sound.play(id, scan)
+  else void prepare(id)
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -178,7 +102,7 @@ function onKeydown(event: KeyboardEvent) {
   const scan = scanCodes[event.code]
   if (!scan) return
   lastKeydown = performance.now()
-  ensureContext()
+  sound.ensureContext()
   play(scan)
 }
 
@@ -187,15 +111,11 @@ function onInput(event: Event) {
   if (performance.now() - lastKeydown < 80) return
   const data = (event as InputEvent).data ?? ''
   const char = data.slice(-1).toLowerCase()
-  ensureContext()
+  sound.ensureContext()
   play(char === ' ' ? '57' : letterScan[char])
 }
 
-onBeforeUnmount(() => {
-  stopSentence()
-  void context?.close()
-  context = null
-})
+onBeforeUnmount(stopSentence)
 </script>
 
 <template>

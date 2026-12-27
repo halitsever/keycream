@@ -48,6 +48,28 @@ export default defineConfigWithTheme<ThemeConfig>({
   metaChunk: true,
   base: '/keycream/',
   lang: 'en',
+  locales: {
+    root: { label: 'English', lang: 'en' },
+    tr: {
+      label: 'Türkçe',
+      lang: 'tr',
+      themeConfig: {
+        nav: [
+          { text: 'Klavye testi', link: '/tr/klavye-testi' },
+          { text: 'Ses testi', link: '/sounds' },
+        ],
+        sidebar: [
+          {
+            text: 'Araçlar',
+            items: [
+              { text: 'Klavye testi', link: '/tr/klavye-testi' },
+              { text: 'Switch ses testi (İngilizce)', link: '/sounds' },
+            ],
+          },
+        ],
+      },
+    },
+  },
   title: 'KeyCream',
   titleTemplate: ':title – KeyCream',
   description,
@@ -111,6 +133,9 @@ export default defineConfigWithTheme<ThemeConfig>({
     const faq = pageData.frontmatter.faq as { q: string; a: string }[] | undefined
     if (faq?.length) {
       graph.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
+    }
+    if (pageData.frontmatter.app) {
+      graph.push({ '@type': 'WebApplication', name: title, description: desc, url, inLanguage: 'tr', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', isAccessibleForFree: true, author: halit })
     }
     if (graph.length) pageData.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })])
     pageData.frontmatter.head.push(
