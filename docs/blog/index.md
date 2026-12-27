@@ -22,7 +22,7 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>Cherry's specs for both, and three linear recordings side by side.</p>
   </li>
   <li>
-    <a href="./cherry-mx-brown">Cherry MX Brown sound and feel, explained</a>
+    <a href="./cherry-mx-brown">Brown switch sound: type on a Cherry MX Brown</a>
     <p>The tactile switch without a click, with Cherry's numbers and a recording.</p>
   </li>
   <li>

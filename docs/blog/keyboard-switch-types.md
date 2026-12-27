@@ -45,7 +45,7 @@ A tactile switch has a bump in its stroke: resistance rises, then drops. You fee
 <PackSample id="Everglide-crystal-purple" />
 <PackSample id="Everglide-oreo" />
 
-More in [Cherry MX Brown sound and feel](/blog/cherry-mx-brown).
+More in [Brown switch sound](/blog/cherry-mx-brown).
 
 ## Clicky
 
