@@ -7,7 +7,7 @@ const description = 'Mechanical keyboard sounds for Mac. KeyCream is a free, ope
 const repo = 'https://github.com/halitsever/keycream'
 const blog: [string, string][] = [
   ['mechvibes-dx', 'Mechvibes DX'],
-  ['creamy-keyboard-sound', 'Creamy keyboard sound'],
+  ['creamy-keyboard-sound', 'Creamy keyboard switches'],
   ['linear-keyboard-switches', 'Linear switches'],
   ['cherry-mx-brown', 'Cherry MX Brown'],
   ['keyboard-switch-types', 'Keyboard switch types'],

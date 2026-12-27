@@ -14,7 +14,7 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>The Rust rewrite that became Mechvibes 3, moving from DX, and the Mac build's status.</p>
   </li>
   <li>
-    <a href="./creamy-keyboard-sound">Creamy keyboard sound: what makes switches sound creamy</a>
+    <a href="./creamy-keyboard-sound">Creamy keyboard switches: which ones sound creamy, and why</a>
     <p>What the word means, what changes the sound, and a NovelKeys Cream recording.</p>
   </li>
   <li>
