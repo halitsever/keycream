@@ -43,7 +43,7 @@ Two things decide how a switch sounds on your desk that no online test can copy:
 
 ## Brown switch sounds
 
-Cherry MX Brown is selected when the page opens because it is the switch people most often ask about. It has a light tactile bump and no click, so unlike the clicky Blue it makes no click on each press. Switch between the three and type the same sentence to hear it. [Cherry MX Brown sound and feel](/blog/cherry-mx-brown) has Cherry's numbers, and [Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue) compares all three.
+Cherry MX Brown is selected when the page opens because it is the switch people most often ask about. It has a light tactile bump and no click, so unlike the clicky Blue it makes no click on each press. Switch between the three and type the same sentence to hear it. [Brown switch sound](/blog/cherry-mx-brown) has Cherry's numbers, and [Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue) compares all three.
 
 ## How the page plays them
 

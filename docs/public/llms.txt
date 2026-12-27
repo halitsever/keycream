@@ -22,7 +22,7 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Mechvibes DX](https://projects.halit.org/keycream/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3, and a native Mac option
 - [Creamy keyboard switches](https://projects.halit.org/keycream/blog/creamy-keyboard-sound): eight switches compared, what the word means and what changes the sound
 - [Linear switches](https://projects.halit.org/keycream/blog/linear-keyboard-switches): Cherry MX Red and Black specs and recordings
-- [Cherry MX Brown](https://projects.halit.org/keycream/blog/cherry-mx-brown): the tactile switch without a click
+- [Brown switch sound](https://projects.halit.org/keycream/blog/cherry-mx-brown): type on a Cherry MX Brown recording, compared with red and blue, with measurements and specs
 - [Keyboard switch types](https://projects.halit.org/keycream/blog/keyboard-switch-types): linear, tactile and clicky
 - [Cherry MX Red vs Brown vs Blue](https://projects.halit.org/keycream/blog/cherry-mx-red-vs-brown-vs-blue): three switches compared
 - [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): adding a pack to Mechvibes 3, making one in the editor, fixing a pack that will not import, and the V1 and V2 formats

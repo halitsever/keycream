@@ -1,75 +1,98 @@
 ---
-title: "Cherry MX Brown Sound and Feel, Explained"
+title: "Brown Switch Sound: Type on a Cherry MX Brown Online"
 titleTemplate: false
-description: "Cherry MX Brown explained: a tactile switch with a light bump and no click. Cherry's own specs, how it compares with Red and Blue, and a real recording to play."
+description: "Hear what a brown keyboard switch sounds like. Type on a real Cherry MX Brown recording in your browser and compare it with red and blue, with measurements."
 date: 2026-11-28
 faq:
-  - q: "Are Cherry MX Browns tactile?"
-    a: "Yes. Cherry lists the MX Brown as tactile with no click: you feel a small bump partway down the stroke, but the switch has no click mechanism."
+  - q: "What do brown switches sound like?"
+    a: "A soft knock without a click. Most of the sound is the key hitting the bottom and springing back, so a brown sounds closer to a red than to a blue."
+  - q: "Are brown switches loud?"
+    a: "They have no click, so they are quieter than blue switches. How hard you press, the keycaps and the case change the rest. Typing without hitting the bottom hard makes any brown quieter."
+  - q: "Are brown switches tactile or clicky?"
+    a: "Tactile. You feel a small bump partway down, but there is no part inside that clicks."
+  - q: "Red or brown switches: which sound better?"
+    a: "Neither has a click, so they sound close. In our recordings the red is deeper and the brown brighter. The bigger difference is the feel: brown has a bump and red does not."
   - q: "How much force does a Cherry MX Brown need?"
-    a: "Cherry's MX2A Brown page gives 55 cN as the operating force in its highlights and 45 cN as the actuation force in its properties table, with 2.0 mm pre-travel and 4.0 mm total travel."
-  - q: "Are Cherry MX Browns loud?"
-    a: "They have no click, so they are quieter than Cherry MX Blue. Most of their sound comes from bottoming out and the key returning, like a linear switch, which keycaps and the case also affect."
-  - q: "Cherry MX Brown or Red?"
-    a: "Both have the same travel. The Red is linear with 45 cN operating force and no bump; the Brown adds a light tactile bump. Listening to both recordings and, if you can, trying both is the best way to choose."
+    a: "Cherry's MX2A Brown page lists 45 cN as the actuation force and 55 cN as the operating force, with 2.0 mm of travel before the key registers and 4.0 mm in total."
 ---
 
-# How a Cherry MX Brown feels and sounds
+# Brown switch sound: type on a Cherry MX Brown
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 27 December 2026</p>
 
-The Cherry MX Brown is the middle ground of Cherry's classic lineup: it has a bump you can feel, like a clicky switch, but no click you can hear, so it sounds closer to a linear switch. This post covers what Cherry says about it, how it sits between Red and Blue, and a recording of it you can play here.
+A brown keyboard switch makes a soft knock with no click. Hear it yourself: Cherry MX Brown is already selected below, so click the box and type, or press **Play a sentence**.
 
-## Listen
+<SoundBoard />
 
-This is the Cherry MX Brown pack that ships with KeyCream, recorded in one take with PBT keycaps:
+Every key plays a recording of a real switch with PBT keycaps. Pick another switch and type the same words to compare.
 
+## Brown, red and blue switch sounds
+
+Play the same phrase on all three:
+
+<PackSample id="CherryMX-red-pbt" />
 <PackSample id="CherryMX-brown-pbt" />
+<PackSample id="CherryMX-blue-pbt" />
 
-To hear single keys instead of a typing sample, use the [switch sound board](/sounds): Cherry MX Brown is selected by default there.
+We also measured how high or low each recording is. Half of its sound energy sits below the number in the table, so a lower number means a deeper sound.
 
-## Cherry's specs
+| Switch | Middle of the sound | Click |
+| --- | --- | --- |
+| Red | 1.9 kHz | no |
+| Brown | 2.8 kHz | no |
+| Blue | 8.9 kHz | yes |
 
-From Cherry's product page for the current MX2A Brown, checked on 28 November 2026:
+The brown is a little brighter than the red. The blue is far above both because of its click. These numbers describe our three recordings. Your keyboard's case and keycaps will change them. [All seven recordings](/blog/thocky-keyboard#we-measured-seven-switch-recordings) are in the thocky keyboard post, with the script we used.
+
+## Are brown switches loud?
+
+Not by themselves. There is no click inside, so you mostly hear the key hit the bottom and come back up. We can't give you a decibel figure: the recordings don't say how far the microphone was, so any number would be a guess.
+
+Three things make a brown quieter:
+
+- **Lighter typing.** The key registers after 2 mm, and the bottom is at 4 mm. You don't have to hit it.
+- **A desk mat.** It keeps the desk from ringing along.
+- **O-rings or foam.** Rings under the keycaps soften the landing. Foam makes a hollow case less echoey.
+
+For an office, a brown is a safer choice than a blue, whose click sounds on every press.
+
+## Red vs brown switches
+
+Both travel the same distance, and neither clicks. What changes is the bump.
+
+| | Red | Brown |
+| --- | --- | --- |
+| Feel | smooth all the way | small bump partway |
+| Operating force | 45 cN | 55 cN |
+| Registers at | 2.0 mm | 2.0 mm |
+| Our recording | deeper | brighter |
+
+Choose brown if you want to feel when a key registers. Choose red if you want nothing in the way. [Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue) adds the blue to the comparison.
+
+## Cherry MX Brown specs
+
+From Cherry's product page for the MX2A Brown, checked on 28 November 2026:
 
 | | Cherry MX Brown |
 | --- | --- |
 | Type | tactile, no click |
-| Operating force | 55 cN in the page highlights |
-| Actuation force | 45 cN in the properties table |
+| Actuation force | 45 cN |
+| Operating force | 55 cN |
 | Initial / final force | 30 cN / 80 cN |
 | Pre-travel | 2.0 mm |
 | Total travel | 4.0 mm |
 
-The page lists two force figures without explaining them. Cherry's datasheet for the switch describes 45 cN as the actuation force and 55 cN as the pressure point, the top of the tactile bump. KeyCream's pack doesn't say which generation of MX Brown was recorded, so these numbers describe the switch, not the recording.
+The key registers at 45 cN. The 55 cN is the top of the bump, according to Cherry's datasheet. Our recording doesn't say which generation of the switch it is.
 
-## How the bump feels
+## Are all brown switches the same?
 
-A tactile switch pushes back a little more at one point in the stroke, then gives way. On the Brown that bump is light: Cherry calls it "focused and noticeable."
+No. Gateron and Kailh sell browns too, and each brand builds its own. The color only tells you the idea, a light bump without a click. We have a recording of the Cherry one, so that is the only brown you can hear here.
 
-KeyCream has two other tactile recordings, Everglide Crystal Purple and Everglide Oreo:
+For other tactile switches, try Everglide Crystal Purple and Everglide Oreo on the board above.
 
-<PackSample id="Everglide-crystal-purple" />
-<PackSample id="Everglide-oreo" />
+## Get this sound on a Mac
 
-## Brown next to Red and Blue
-
-| | Red | Brown | Blue |
-| --- | --- | --- | --- |
-| Type | linear | tactile | tactile and clicky |
-| Operating force (highlights) | 45 cN | 55 cN | 60 cN |
-| Pre-travel | 2.0 mm | 2.0 mm | 2.2 mm |
-| Click you can hear | no | no | yes |
-
-All from Cherry's MX2A product pages. The Blue's page also lists 50 cN in its properties table. [Cherry MX Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue) puts all three recordings side by side.
-
-## What a Brown sounds like
-
-Without a click, a Brown's sound is mostly the stem hitting the bottom and springing back, the same sources as a linear switch. Compared with the Blue recording, the difference is the missing click on every press.
-
-## Cherry MX Brown sounds on a Mac
-
-[KeyCream](/) plays this recording for every key you press, from the Mac menu bar. Choose **Cherry MX Brown** under **Sound Pack**. It is free and open source, runs on macOS 14 or later, and only reads which key went down. You get the sound, not the feel: the keys on your Mac stay the same.
+[KeyCream](/) plays the brown recording for every key you press, in any app. Choose **Cherry MX Brown** under **Sound Pack** in the menu bar. It is free and open source, and runs on macOS 14 or later. You get the sound but not the bump.
 
 ## FAQ
 
@@ -77,8 +100,8 @@ Without a click, a Brown's sound is mostly the stem hitting the bottom and sprin
 
 ## Related
 
-- [Linear switches: Red and Black](/blog/linear-keyboard-switches): the same family without the bump
+- [Keyboard sound test](/sounds): all seven switches and a blind test
+- [Cherry MX Blue](/blog/cherry-mx-blue): the one with the click
+- [Linear switches: Red and Black](/blog/linear-keyboard-switches): no bump at all
+- [Tactile vs linear switches](/blog/tactile-vs-linear-switches): which type fits you
 - [Keyboard switch types](/blog/keyboard-switch-types): linear, tactile and clicky
-- [Keyboard sound test](/sounds): type on all seven recordings
-- [Sound packs](/guide/sound-packs): where the recordings come from
-- [Clicky switches](/blog/clicky-switches): the same bump with a click added

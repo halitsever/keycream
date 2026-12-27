@@ -9,7 +9,7 @@ const blog: [string, string][] = [
   ['mechvibes-dx', 'Mechvibes DX'],
   ['creamy-keyboard-sound', 'Creamy keyboard switches'],
   ['linear-keyboard-switches', 'Linear switches'],
-  ['cherry-mx-brown', 'Cherry MX Brown'],
+  ['cherry-mx-brown', 'Brown switch sound'],
   ['keyboard-switch-types', 'Keyboard switch types'],
   ['cherry-mx-red-vs-brown-vs-blue', 'Red vs Brown vs Blue'],
   ['mechvibes-custom-sound-packs', 'Mechvibes custom sounds'],
