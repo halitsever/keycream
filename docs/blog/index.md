@@ -10,6 +10,10 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
 
 <ul class="post-list">
   <li>
+    <a href="./turn-off-keyboard-sound">Turn off keyboard sound on any phone or computer</a>
+    <p>The setting for iPhone, Samsung, Android, iPad, Windows and Mac, and what to check when the clicking goes on.</p>
+  </li>
+  <li>
     <a href="./mechvibes-dx">Mechvibes DX: what it is and a native Mac option</a>
     <p>The Rust rewrite that became Mechvibes 3, moving from DX, and the Mac build's status.</p>
   </li>

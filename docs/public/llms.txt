@@ -12,13 +12,14 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Privacy](https://projects.halit.org/keycream/guide/privacy): what the app reads and stores, and what goes online
 - [Troubleshooting](https://projects.halit.org/keycream/guide/troubleshooting): fixes for common problems
 - [Building from source](https://projects.halit.org/keycream/guide/building): build script options, releases and the website
-- [KeyCream vs Klack vs Mechvibes](https://projects.halit.org/keycream/guide/keycream-vs-klack-vs-mechvibes): price, sound packs, platforms and where each app is stronger, checked 18 November 2026
+- [Free Klack alternatives](https://projects.halit.org/keycream/guide/keycream-vs-klack-vs-mechvibes): Thock, KeyCream, Mechvibes, KeyEcho and Keyboard Sounds compared with Klack, checked 27 December 2026
 - [Keyboard sound test](https://projects.halit.org/keycream/sounds): type in the browser and hear all seven bundled recordings, or name them in a blind test
 - [Klavye testi (Turkish)](https://projects.halit.org/keycream/tr/klavye-testi): key test that finds dead and double-pressing keys, plus a 1, 3 or 5 minute Turkish typing speed test
 - [Klavye çalışma (Turkish)](https://projects.halit.org/keycream/tr/klavye-calisma): ten-finger typing lessons for the Turkish F and Q layouts, by key position, with an own-text mode
 
 ## Blog
 
+- [Turn off keyboard sound](https://projects.halit.org/keycream/blog/turn-off-keyboard-sound): the setting on iPhone, Samsung, Android, iPad, Windows, Mac and Opera GX
 - [Mechvibes DX](https://projects.halit.org/keycream/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3, and a native Mac option
 - [Creamy keyboard switches](https://projects.halit.org/keycream/blog/creamy-keyboard-sound): eight switches compared, what the word means and what changes the sound
 - [Linear switches](https://projects.halit.org/keycream/blog/linear-keyboard-switches): Cherry MX Red and Black specs and recordings

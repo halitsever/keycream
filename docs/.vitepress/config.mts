@@ -6,6 +6,7 @@ const description = 'Mechanical keyboard sounds for Mac. KeyCream is a free, ope
 
 const repo = 'https://github.com/halitsever/keycream'
 const blog: [string, string][] = [
+  ['turn-off-keyboard-sound', 'Turn off keyboard sound'],
   ['mechvibes-dx', 'Mechvibes DX'],
   ['creamy-keyboard-sound', 'Creamy keyboard switches'],
   ['linear-keyboard-switches', 'Linear switches'],
@@ -205,7 +206,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       {
         text: 'Compare',
         items: [
-          { text: 'KeyCream vs Klack vs Mechvibes', link: '/guide/keycream-vs-klack-vs-mechvibes' },
+          { text: 'Free Klack alternatives', link: '/guide/keycream-vs-klack-vs-mechvibes' },
           { text: 'Keyboard sound test', link: '/sounds' },
         ],
       },
