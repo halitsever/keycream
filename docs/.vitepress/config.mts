@@ -11,7 +11,7 @@ const blog: [string, string][] = [
   ['linear-keyboard-switches', 'Linear switches'],
   ['cherry-mx-brown', 'Brown switch sound'],
   ['keyboard-switch-types', 'Keyboard switch types'],
-  ['cherry-mx-red-vs-brown-vs-blue', 'Red vs Brown vs Blue'],
+  ['cherry-mx-red-vs-brown-vs-blue', 'Red vs brown switches'],
   ['mechvibes-custom-sound-packs', 'Mechvibes custom sounds'],
   ['is-mechvibes-safe', 'Is Mechvibes safe?'],
   ['cherry-mx-blue', 'Cherry MX Blue'],

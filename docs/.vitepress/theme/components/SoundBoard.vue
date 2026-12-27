@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { useSwitchSound, letterScan } from '../composables/useSwitchSound'
-import { packs } from '../data/packs'
+import { packs as allPacks } from '../data/packs'
 import { scanCodes } from '../data/keymap'
+
+/** `only` limits the board to some packs, `start` is the pack selected at first. */
+const props = withDefaults(defineProps<{ only?: string[]; start?: string }>(), { start: 'CherryMX-brown-pbt' })
+const packs = props.only ? allPacks.filter((p) => props.only!.includes(p.id)) : allPacks
 
 const sound = useSwitchSound()
 
-const selected = ref(packs.find((p) => p.id === 'CherryMX-brown-pbt')?.id ?? packs[0].id)
+const selected = ref(packs.find((p) => p.id === props.start)?.id ?? packs[0].id)
 const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
 const text = ref('')
 const playing = ref(false)
@@ -68,7 +72,8 @@ async function playSentence() {
 
 function newRound() {
   stopSentence()
-  const others = packs.filter((p) => p.id !== hidden.value)
+  // With two or three packs, never repeating one would give the answer away.
+  const others = packs.length > 3 ? packs.filter((p) => p.id !== hidden.value) : packs
   hidden.value = others[Math.floor(Math.random() * others.length)].id
   guess.value = null
   void playSentence()

@@ -77,7 +77,7 @@ The [switch sound board](/sounds) lets you type with each of the seven recording
 
 ## Related
 
-- [Cherry MX Red vs Brown vs Blue](/blog/cherry-mx-red-vs-brown-vs-blue): the classic three, side by side
+- [Red vs brown switches](/blog/cherry-mx-red-vs-brown-vs-blue): a blind test, and how blue compares
 - [Creamy keyboard switches](/blog/creamy-keyboard-sound): eight of them compared
 - [Linear switches](/blog/linear-keyboard-switches): Red, Black and NovelKeys Cream
 - [Keyboard sound test](/sounds): type on all seven recordings
