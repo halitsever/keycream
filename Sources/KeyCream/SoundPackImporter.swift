@@ -25,7 +25,10 @@ enum SoundPackImporter {
         var root = source
         if (try? source.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true {
             root = staging.appendingPathComponent("unzipped")
-            try await unzip(source, into: root)
+            // In the App Store copy only the app itself may read the chosen file, not the unzip tool it starts.
+            let zip = staging.appendingPathComponent("pack.zip")
+            try fileManager.copyItem(at: source, to: zip)
+            try await unzip(zip, into: root)
         }
 
         var installed: [SoundPack] = []

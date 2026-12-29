@@ -74,7 +74,10 @@ final class AppController {
         loadSelectedPack()
         applyAppearance()
 
-        enableLaunchAtLoginOnFirstRun()
+        // The App Store wants people to turn this on themselves.
+        if !Distribution.isAppStore {
+            enableLaunchAtLoginOnFirstRun()
+        }
         if !KeyboardMonitor.hasPermission {
             KeyboardMonitor.requestPermission()
         }

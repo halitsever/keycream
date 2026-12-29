@@ -360,10 +360,7 @@ private struct PackPicker: View {
 
     /** The feel of an added pack isn't known, so those go last. */
     private var groups: [(title: String, packs: [SoundPack])] {
-        var groups = SoundPack.Feel.allCases.compactMap { feel -> (title: String, packs: [SoundPack])? in
-            let packs = app.packs.filter { $0.look?.feel == feel }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-            return packs.isEmpty ? nil : (L(feel.titleKey), packs)
-        }
+        var groups = SoundPack.groupedByFeel(app.packs)
         let others = app.packs.filter { $0.look == nil }
         if !others.isEmpty { groups.append((L("packs_yours"), others)) }
         return groups
@@ -489,16 +486,18 @@ private struct AboutSettings: View {
             Text(L("about_tagline"))
                 .padding(.top, 12)
 
-            VStack(spacing: 10) {
-                Button(L(app.updateState == .downloading ? "update_downloading" : "check_for_updates")) {
-                    app.checkForUpdates()
+            if !Distribution.isAppStore {
+                VStack(spacing: 10) {
+                    Button(L(app.updateState == .downloading ? "update_downloading" : "check_for_updates")) {
+                        app.checkForUpdates()
+                    }
+                    .controlSize(.large)
+                    .disabled(app.updateState != .idle)
+                    Toggle(L("check_updates_automatically"), isOn: $preferences.checksForUpdates)
+                        .toggleStyle(.checkbox)
                 }
-                .controlSize(.large)
-                .disabled(app.updateState != .idle)
-                Toggle(L("check_updates_automatically"), isOn: $preferences.checksForUpdates)
-                    .toggleStyle(.checkbox)
+                .padding(.top, 20)
             }
-            .padding(.top, 20)
 
             HStack(spacing: 20) {
                 Link(L("website"), destination: URL(string: "https://halitsever.github.io/keycream/")!)

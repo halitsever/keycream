@@ -62,11 +62,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         menu.addItem(item("settings_open", #selector(openSettings), key: ","))
-        // An item without an action is shown disabled while a check or download runs.
-        switch app.updateState {
-        case .idle: menu.addItem(item("check_for_updates", #selector(checkForUpdates)))
-        case .checking: menu.addItem(item("check_for_updates", nil))
-        case .downloading: menu.addItem(item("update_downloading", nil))
+        if !Distribution.isAppStore {
+            // An item without an action is shown disabled while a check or download runs.
+            switch app.updateState {
+            case .idle: menu.addItem(item("check_for_updates", #selector(checkForUpdates)))
+            case .checking: menu.addItem(item("check_for_updates", nil))
+            case .downloading: menu.addItem(item("update_downloading", nil))
+            }
         }
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: Localization.string("quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
@@ -100,7 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func soundPackMenu() -> NSMenu {
         let menu = NSMenu()
-        for group in SoundPack.groupedByBrand(app.packs) {
+        for group in SoundPack.grouped(app.packs) {
             if menu.numberOfItems > 0 { menu.addItem(.separator()) }
             menu.addItem(.sectionHeader(title: group.title))
             for pack in group.packs {

@@ -160,13 +160,19 @@ struct SoundPack {
         let stem: UInt32
         /** Crystal housings let the plate show through. */
         var isClear = false
+        /** For a switch whose own name is someone's trademark. */
+        var appStoreName: String?
     }
 
     /** Recording credits stay in THIRD_PARTY_NOTICES.md, so the menu only names the switch. */
     var name: String { brand.map { "\($0) \(switchName)" } ?? switchName }
     /** Menus list packs under their brand, so items there show only this part. */
-    var switchName: String { look?.switchName ?? config.name }
-    var brand: String? { look?.brand }
+    var switchName: String {
+        guard let look else { return config.name }
+        return Distribution.isAppStore ? look.appStoreName ?? look.switchName : look.switchName
+    }
+    /** App Review turns down apps that use other companies' names, so the App Store copy leaves them out. */
+    var brand: String? { Distribution.isAppStore ? nil : look?.brand }
     /** nil for a pack KeyCream doesn't ship. */
     var look: Look? { Self.looks[id] }
 
@@ -183,16 +189,23 @@ struct SoundPack {
         "CherryMX-brown-pbt": Look(brand: "Cherry MX", switchName: "Brown (PBT)", feel: .tactile, housing: 0x2B2A2C, stem: 0x8B5632),
         "CherryMX-blue-pbt": Look(brand: "Cherry MX", switchName: "Blue (PBT)", feel: .clicky, housing: 0x2B2A2C, stem: 0x2F6FE0),
         "Everglide-crystal-purple": Look(brand: "Everglide", switchName: "Crystal Purple", feel: .tactile, housing: 0xB7A2EA, stem: 0x7A4BD8, isClear: true),
-        "Everglide-oreo": Look(brand: "Everglide", switchName: "Oreo", feel: .tactile, housing: 0x1B1A1C, stem: 0xF1EFEA),
+        "Everglide-oreo": Look(brand: "Everglide", switchName: "Oreo", feel: .tactile, housing: 0x1B1A1C, stem: 0xF1EFEA, appStoreName: "Cookie"),
     ]
 
-    /** Packs by brand, brands sorted by name, then the user's own. */
-    static func groupedByBrand(_ packs: [SoundPack]) -> [(title: String, packs: [SoundPack])] {
-        let brands = Dictionary(grouping: packs.filter { !$0.isImported }) { $0.brand ?? $0.config.name }
+    /** Packs by brand, brands sorted by name, then the user's own. By feel where brands aren't shown. */
+    static func grouped(_ packs: [SoundPack]) -> [(title: String, packs: [SoundPack])] {
+        let brands = Distribution.isAppStore ? groupedByFeel(packs) : Dictionary(grouping: packs.filter { !$0.isImported }) { $0.brand ?? $0.config.name }
             .map { (title: $0.key, packs: $0.value) }
             .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
         let imported = packs.filter(\.isImported)
         return imported.isEmpty ? brands : brands + [(title: Localization.string("packs_yours"), packs: imported)]
+    }
+
+    static func groupedByFeel(_ packs: [SoundPack]) -> [(title: String, packs: [SoundPack])] {
+        Feel.allCases.compactMap { feel in
+            let packs = packs.filter { $0.look?.feel == feel }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            return packs.isEmpty ? nil : (Localization.string(feel.titleKey), packs)
+        }
     }
 
     /** The packs KeyCream ships and the ones the user added, sorted by display name. */

@@ -27,6 +27,8 @@ open build/KeyCream.app
 | `VERSION=0.2.0` | Sets the version shown in Finder. |
 | `BUILD_NUMBER=12` | Sets the build number. |
 | `SIGN_IDENTITY="…"` | Signs with this certificate. By default a Developer ID Application certificate from your keychain is used if you have one. `-` forces an ad-hoc signature. |
+| `APP_STORE=1` | Builds the copy for the Mac App Store: sandboxed, without the updater, and without switch brands in pack names. |
+| `PROVISIONING_PROFILE=file` | With `APP_STORE=1`, signs for the store and makes `build/KeyCream.pkg` to upload. Needs Xcode and the Apple Distribution and Mac Installer Distribution certificates. |
 
 ::: tip
 With an ad-hoc signature, macOS sees every new build as a different app and drops its Input Monitoring permission. Reset the entry after rebuilding, or build with a Developer ID certificate so the permission sticks.
