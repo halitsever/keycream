@@ -21,6 +21,9 @@ APP_STORE="${APP_STORE:-0}"
 if [[ "$APP_STORE" == "1" ]]; then
     # A build folder of its own, so the two variants never share compiled files.
     BUILD_FLAGS+=(-Xswiftc -DAPP_STORE --scratch-path .build/app-store)
+    # A universal build otherwise names the oldest supported macOS as its SDK, and the store refuses old SDKs.
+    MIN_MACOS=$(plutil -extract LSMinimumSystemVersion raw Info.plist)
+    BUILD_FLAGS+=(-Xlinker -platform_version -Xlinker macos -Xlinker "$MIN_MACOS" -Xlinker "$(xcrun --sdk macosx --show-sdk-version)")
 fi
 swift build "${BUILD_FLAGS[@]}"
 BIN="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)/KeyCream"
@@ -52,6 +55,23 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 rm -rf "$ICONSET"
 
 if [[ "$APP_STORE" == "1" ]]; then
+    # App Store Connect reads the Xcode and SDK versions from keys Xcode would have written.
+    if XCODE=$(xcodebuild -version 2>/dev/null); then
+        XCODE_VERSION=$(awk '/^Xcode/ { split($2, v, "."); printf "%02d%d%d", v[1], v[2], v[3] }' <<< "$XCODE")
+        SDK_VERSION=$(xcrun --sdk macosx --show-sdk-version)
+        SDK_BUILD=$(xcrun --sdk macosx --show-sdk-build-version)
+        set_key() { plutil -replace "$1" -string "$2" "$APP/Contents/Info.plist"; }
+        set_key DTXcode "$XCODE_VERSION"
+        set_key DTXcodeBuild "$(awk '/^Build version/ { print $3 }' <<< "$XCODE")"
+        set_key DTSDKName "macosx$SDK_VERSION"
+        set_key DTSDKBuild "$SDK_BUILD"
+        set_key DTPlatformName macosx
+        set_key DTPlatformVersion "$SDK_VERSION"
+        set_key DTPlatformBuild "$SDK_BUILD"
+        set_key DTCompiler com.apple.compilers.llvm.clang.1_0
+        set_key BuildMachineOSBuild "$(sw_vers -buildVersion)"
+    fi
+
     ENTITLEMENTS=build/AppStore.entitlements
     cp AppStore.entitlements "$ENTITLEMENTS"
     if [[ -z "${PROVISIONING_PROFILE:-}" ]]; then
@@ -67,22 +87,6 @@ if [[ "$APP_STORE" == "1" ]]; then
         echo "Needs an Apple Distribution and a Mac Installer Distribution certificate in the keychain." >&2
         exit 1
     fi
-
-    # App Store Connect reads the Xcode and SDK versions from keys Xcode would have written.
-    XCODE=$(xcodebuild -version)
-    XCODE_VERSION=$(awk '/^Xcode/ { split($2, v, "."); printf "%02d%d%d", v[1], v[2], v[3] }' <<< "$XCODE")
-    SDK_VERSION=$(xcrun --sdk macosx --show-sdk-version)
-    SDK_BUILD=$(xcrun --sdk macosx --show-sdk-build-version)
-    set_key() { plutil -replace "$1" -string "$2" "$APP/Contents/Info.plist"; }
-    set_key DTXcode "$XCODE_VERSION"
-    set_key DTXcodeBuild "$(awk '/^Build version/ { print $3 }' <<< "$XCODE")"
-    set_key DTSDKName "macosx$SDK_VERSION"
-    set_key DTSDKBuild "$SDK_BUILD"
-    set_key DTPlatformName macosx
-    set_key DTPlatformVersion "$SDK_VERSION"
-    set_key DTPlatformBuild "$SDK_BUILD"
-    set_key DTCompiler com.apple.compilers.llvm.clang.1_0
-    set_key BuildMachineOSBuild "$(sw_vers -buildVersion)"
 
     # TestFlight only accepts a build whose signature names the app and team of its profile.
     PROFILE=build/profile.plist
