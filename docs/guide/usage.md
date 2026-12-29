@@ -31,7 +31,9 @@ KeyCream lives in the menu bar, as a small keycap with cream dripping from it. T
 | General | **Appearance** | Light or dark windows and menus. **System** follows your Mac. | System |
 | General | **Language** | **System Language** follows your Mac. Choose a language to use that one instead. | System Language |
 | Sound | **Sound Pack** | Every switch as a card, grouped into linear, tactile and clicky. Click one to switch to it and hear a few keys. | NovelKeys Cream |
+| Sound | **Add Pack…** | Adds a [Mechvibes pack](/guide/sound-packs#adding-your-own-pack) from a ZIP file or a folder. You can also drop one on the page. | |
 | Sound | **Volume**, **Output Device** | Same as in the menu. The slider shows the exact level and plays a few keys when you let go. | |
+| Sound | **Natural Sound** | Plays each key from its side of the keyboard and varies every press a little. | On, or off if you had KeyCream before this setting |
 | Sound | **Lower During Calls and Media** | Plays key sounds at 5% volume while a call or media app is open. | Off |
 | About | **Check for Updates Automatically** | Looks for a new release on GitHub each time KeyCream opens, and asks before installing it. | On |
 
@@ -50,6 +52,10 @@ Holding a key down plays one sound. The repeated characters macOS types while yo
 The KeyCream volume works on top of your Mac's volume. At 100%, or **High**, KeyCream plays each sound at the level the pack was leveled to. **Medium** and **Low** play it at 60% and 30% of that, and the slider picks any level in between.
 
 Every pack is leveled when it loads, so switching packs doesn't make your keyboard suddenly louder or quieter.
+
+## Natural sound
+
+With **Natural Sound** on, keys on the left are louder in your left ear and keys on the right in your right ear. The pitch of every press changes by up to 2.5%, so the same key pressed twice doesn't sound like a copy. You hear the left and right best with headphones or stereo speakers.
 
 ## Output device
 
@@ -71,4 +77,4 @@ The shortcut works in every app, even while sounds are off, because KeyCream kee
 
 KeyCream is available in English, Türkçe, Deutsch, Français, Español, Português, Русский, 日本語, 한국어, 简体中文, العربية and हिन्दी.
 
-With **System Language** it uses the first language in **System Settings → General → Language & Region** that it supports, and Turkish if none of them is. You can also set KeyCream's language there, under **Applications**, and the settings window shows the same choice.
+With **System Language** it uses the first language in **System Settings → General → Language & Region** that it supports, and English if none of them is. You can also set KeyCream's language there, under **Applications**, and the settings window shows the same choice.

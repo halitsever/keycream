@@ -11,7 +11,7 @@ faq:
   - q: "Does the DX app work on a Mac?"
     a: "Mechvibes 3 has macOS builds for Apple Silicon and Intel. Its README calls them experimental: ad-hoc signed, not notarized, and not tested on real hardware by the maintainer. It needs Accessibility and Input Monitoring permissions."
   - q: "Can KeyCream use Mechvibes sound packs?"
-    a: "KeyCream reads classic Mechvibes packs (the V1 config.json format) and its seven bundled packs come from the Mechvibes project. It does not read the V2 format that Mechvibes 3 uses, and a new pack goes in when you build KeyCream from source."
+    a: "Yes. KeyCream reads keyboard packs in the classic V1 format and the V2 format that Mechvibes 3 uses. You add one from a ZIP file or a folder in Settings. Its seven bundled packs come from the Mechvibes project."
 ---
 
 # Mechvibes DX explained, plus a native Mac option
@@ -81,7 +81,7 @@ Its seven bundled packs come from the Mechvibes project under the MIT License: N
 
 Or type on the [switch sound board](/sounds) to hear each one under your own fingers.
 
-What KeyCream does not do, so you can decide: no mouse sounds, no key-release sounds, no ambient sounds, no themes, and no pack import button. It reads the classic Mechvibes `config.json`, not the V2 format, and adding a pack means [building from source](/guide/building). If you want hundreds of community packs, Mechvibes is the better fit. [KeyCream vs Klack vs Mechvibes](/guide/keycream-vs-klack-vs-mechvibes) compares the three in a table.
+What KeyCream does not do, so you can decide: no mouse sounds, no key-release sounds, no ambient sounds, no themes, and no pack library to browse. It does [read Mechvibes keyboard packs](/guide/sound-packs#adding-your-own-pack) you downloaded. If you want to browse hundreds of community packs inside the app, Mechvibes is the better fit. [KeyCream vs Klack vs Mechvibes](/guide/keycream-vs-klack-vs-mechvibes) compares the three in a table.
 
 ## FAQ
 

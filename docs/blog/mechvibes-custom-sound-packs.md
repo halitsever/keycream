@@ -14,7 +14,7 @@ faq:
   - q: "What is the difference between V1 and V2 Mechvibes packs?"
     a: "V1 packs use numeric key codes and give start time and length in milliseconds. V2 packs use browser key names such as KeyA and give start and end times. Mechvibes 3 converts V1 packs to V2 when they load and keeps a backup of the old config."
   - q: "Can I use Mechvibes packs in KeyCream?"
-    a: "Classic V1 packs, yes: KeyCream reads that format and its bundled packs come from Mechvibes. It does not read V2, has no import button, and needs WAV or another format macOS plays. A new pack is added by building KeyCream from source."
+    a: "Yes, keyboard packs in both V1 and V2. Open Settings, go to Sound and drop the ZIP file or folder there. Sounds have to be in a format your macOS version plays, which rules out OGG on older versions."
 ---
 
 # How Mechvibes custom sound packs are put together
@@ -124,15 +124,16 @@ If the pack imports but stays silent, check that **Enable all sounds** is on (`C
 
 ## How KeyCream reads packs
 
-[KeyCream](/) is a Mac menu bar app that reads the classic V1 format. Its seven bundled packs come from the Mechvibes project under the MIT License, and you can hear each of them on the [switch sound board](/sounds).
+[KeyCream](/) is a Mac menu bar app that reads both formats. Its seven bundled packs come from the Mechvibes project under the MIT License, and you can hear each of them on the [switch sound board](/sounds).
 
 When a pack loads, KeyCream decodes every sound into memory and levels it, so no key is much louder than another. Then, for each key press, it looks up the key's scan code in the pack and plays that slice or file.
 
 Limits worth knowing before you try your own pack:
 
-- V1 only. V2 packs from Mechvibes 3 are not read.
-- Audio has to be a format macOS plays, such as WAV or AIFF. OGG files need converting first.
-- There is no import button. You place the folder in `Resources/SoundPacks/` and [build from source](/guide/building); the pack appears in the menu under its `name`.
+- Keyboard packs only. Mouse sounds and key release sounds are left out.
+- Audio has to be a format macOS plays, such as WAV, AIFF or MP3. Only recent versions of macOS open OGG, so on an older one those files need converting first.
+
+To add one, drop the ZIP file or folder on **Settings → Sound**. The pack is listed under its `name`.
 
 The full example configs are on [Sound packs](/guide/sound-packs#adding-your-own-pack). If you want to share a pack in a pull request, its license has to allow redistribution.
 
