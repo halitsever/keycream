@@ -16,7 +16,7 @@ faq:
     a: "No. A normal keyboard sends both keys and lets the game decide. The test then says: No SOCD."
 ---
 
-# SOCD tester: does your keyboard use Snap Tap?
+# SOCD tester: which key wins on your keyboard?
 
 <p class="post-meta">Halit Sever · 29 December 2026</p>
 
