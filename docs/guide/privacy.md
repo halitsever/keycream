@@ -36,9 +36,11 @@ KeyCream turns key presses into sounds. To do that it needs to know when a key g
 | That KeyCream already added itself to login items | `launchAtLoginConfigured = 1` |
 | Check for updates when it opens | `checksForUpdates = 1` |
 
-Nothing else is written to disk.
+Sound packs you add yourself are copied to `~/Library/Application Support/KeyCream/SoundPacks`. Nothing else is written to disk.
 
 **What it sends.** Only update checks. When KeyCream opens, and when you choose **Check for Updates…**, it asks GitHub's API for the latest release. If you install it, the new version is downloaded from GitHub. Those requests carry nothing about you or your keys, but GitHub sees your IP address like any server would. Turn off **Check for Updates Automatically** and KeyCream only connects when you ask it to. All of this is in [Updater.swift](https://github.com/halitsever/keycream/blob/main/Sources/KeyCream/Updater.swift).
+
+**In a copy from the Mac App Store.** The App Store installs updates, so that copy has no update check and makes no network connections at all. macOS keeps its settings and added packs in its own folder, `~/Library/Containers/com.halit.keycream`.
 
 ## This website
 

@@ -17,3 +17,9 @@ jobs:
         env:
           UNIVERSAL: '1'
         run: ./build.sh
+
+      - name: Build the App Store copy
+        env:
+          APP_STORE: '1'
+          UNIVERSAL: '1'
+        run: ./build.sh

@@ -1,3 +1,15 @@
+#if APP_STORE
+/** The App Store installs updates and doesn't allow an app to do it itself, so this copy has no updater. */
+@MainActor
+final class Updater {
+    enum State { case idle, checking, downloading }
+
+    let state = State.idle
+    var onStateChange: (() -> Void)?
+
+    func check(userInitiated: Bool) {}
+}
+#else
 import AppKit
 import CryptoKit
 import Security
@@ -232,3 +244,4 @@ final class Updater {
         return alert.runModal()
     }
 }
+#endif
