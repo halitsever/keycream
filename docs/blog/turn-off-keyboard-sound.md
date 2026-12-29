@@ -98,6 +98,7 @@ For real keys, the switch type decides how loud they are. [Linear switches](/blo
 
 ## Related
 
+- [Double click test](/blog/double-click-test): find a key or mouse button that presses twice
 - [Keyboard switch types](/blog/keyboard-switch-types): which switches click and which don't
 - [Keyboard sound test](/sounds): type on seven recorded switches
 - [Free Klack alternatives](/guide/keycream-vs-klack-vs-mechvibes): apps for people who want more key sound, not less

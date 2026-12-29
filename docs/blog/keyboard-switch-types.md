@@ -77,6 +77,7 @@ The [switch sound board](/sounds) lets you type with each of the seven recording
 
 ## Related
 
+- [Double click test](/blog/double-click-test): find out if a switch is worn
 - [Red vs brown switches](/blog/cherry-mx-red-vs-brown-vs-blue): a blind test, and how blue compares
 - [Creamy keyboard switches](/blog/creamy-keyboard-sound): eight of them compared
 - [Linear switches](/blog/linear-keyboard-switches): Red, Black and NovelKeys Cream

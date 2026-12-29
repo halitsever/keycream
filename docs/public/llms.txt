@@ -19,6 +19,7 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 
 ## Blog
 
+- [Double click test](https://projects.halit.org/keycream/blog/double-click-test): finds a mouse button or key that presses twice, with the gap in milliseconds, and how to fix it
 - [Turn off keyboard sound](https://projects.halit.org/keycream/blog/turn-off-keyboard-sound): the setting on iPhone, Samsung, Android, iPad, Windows, Mac and Opera GX
 - [Mechvibes DX](https://projects.halit.org/keycream/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3, and a native Mac option
 - [Creamy keyboard switches](https://projects.halit.org/keycream/blog/creamy-keyboard-sound): eight switches compared, what the word means and what changes the sound
