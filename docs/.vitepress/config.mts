@@ -6,6 +6,8 @@ const description = 'Mechanical keyboard sounds for Mac. KeyCream is a free, ope
 
 const repo = 'https://github.com/halitsever/keycream'
 const blog: [string, string][] = [
+  ['mouse-dpi-test', 'Mouse DPI test'],
+  ['socd-test', 'SOCD tester'],
   ['double-click-test', 'Double click test'],
   ['turn-off-keyboard-sound', 'Turn off keyboard sound'],
   ['mechvibes-dx', 'Mechvibes DX'],

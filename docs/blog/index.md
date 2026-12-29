@@ -10,6 +10,14 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
 
 <ul class="post-list">
   <li>
+    <a href="./mouse-dpi-test">Mouse DPI test: find out what your mouse is set to</a>
+    <p>Measure it with a ruler, and what DPI means.</p>
+  </li>
+  <li>
+    <a href="./socd-test">SOCD tester: does your keyboard use Snap Tap?</a>
+    <p>Shows which of two opposite keys wins, and where the feature gets you kicked.</p>
+  </li>
+  <li>
     <a href="./double-click-test">Double click test for your mouse and keyboard</a>
     <p>Finds a worn switch that clicks twice, on every mouse button and every key.</p>
   </li>

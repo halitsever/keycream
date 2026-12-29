@@ -19,6 +19,8 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 
 ## Blog
 
+- [Mouse DPI test](https://projects.halit.org/keycream/blog/mouse-dpi-test): measures the DPI of a mouse with a ruler and raw mouse data, explains DPI and how to change it
+- [SOCD tester](https://projects.halit.org/keycream/blog/socd-test): shows whether a keyboard uses SOCD or Snap Tap and which mode, with the rule for Counter-Strike 2
 - [Double click test](https://projects.halit.org/keycream/blog/double-click-test): finds a mouse button or key that presses twice, with the gap in milliseconds, and how to fix it
 - [Turn off keyboard sound](https://projects.halit.org/keycream/blog/turn-off-keyboard-sound): the setting on iPhone, Samsung, Android, iPad, Windows, Mac and Opera GX
 - [Mechvibes DX](https://projects.halit.org/keycream/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3, and a native Mac option
