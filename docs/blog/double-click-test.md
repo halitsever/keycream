@@ -76,6 +76,8 @@ Everything here runs in your browser. Your clicks and keys aren't sent anywhere.
 
 ## Related
 
+- [Mouse DPI test](./mouse-dpi-test): measure what your mouse is set to
+- [SOCD tester](./socd-test): what your keyboard does with two opposite keys
 - [Keyboard switch types](./keyboard-switch-types): linear, tactile and clicky, for choosing a replacement
 - [Turn off keyboard sound](./turn-off-keyboard-sound): when the clicking you hear comes from the computer
 - [Switch sound board](/sounds): hear a switch before you buy it

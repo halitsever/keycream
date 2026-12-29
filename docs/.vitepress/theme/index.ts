@@ -8,7 +8,9 @@ import DoubleClickTest from './components/DoubleClickTest.vue'
 import Faq from './components/Faq.vue'
 import KlavyeCalisma from './components/KlavyeCalisma.vue'
 import KlavyeTesti from './components/KlavyeTesti.vue'
+import MouseDpiTest from './components/MouseDpiTest.vue'
 import PackSample from './components/PackSample.vue'
+import SocdTest from './components/SocdTest.vue'
 import SoundBoard from './components/SoundBoard.vue'
 
 export default {
@@ -19,7 +21,9 @@ export default {
     app.component('Faq', Faq)
     app.component('KlavyeCalisma', KlavyeCalisma)
     app.component('KlavyeTesti', KlavyeTesti)
+    app.component('MouseDpiTest', MouseDpiTest)
     app.component('PackSample', PackSample)
+    app.component('SocdTest', SocdTest)
     app.component('SoundBoard', SoundBoard)
   },
 } satisfies Theme
