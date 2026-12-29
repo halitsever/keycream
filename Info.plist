@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>tr</string>
+	<string>en</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>tr</string>
@@ -40,6 +40,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSInputMonitoringUsageDescription</key>
-	<string>KeyCream tuşa bastığınızda ses çalmak için klavye olaylarını dinler. Yazdıklarınız saklanmaz ve gönderilmez.</string>
+	<string>KeyCream listens to keyboard events to play a sound when you press a key. What you type is never stored or sent.</string>
 </dict>
 </plist>
