@@ -26,7 +26,8 @@ concurrency:
 
 jobs:
   release:
-    runs-on: macos-15
+    # Intel, because the arm64 macos-15 runners were out of capacity for hours. The build is universal either way.
+    runs-on: macos-15-intel
     env:
       MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}

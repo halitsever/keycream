@@ -4,7 +4,7 @@ macOS menu bar app (Swift, AppKit, SwiftUI settings window) that plays mechanica
 
 ## Verify a change
 
-- CI runs on `macos-15` for every pull request: `UNIVERSAL=1 ./build.sh`. Run the same before pushing app changes.
+- CI runs on `macos-15-intel` for every pull request: `UNIVERSAL=1 ./build.sh`. Run the same before pushing app changes.
 - The app only builds on macOS 14+ with Xcode 15.3 or a Swift 5.10 toolchain. There is no test target.
 - For website changes: `cd docs && npm ci && npm run build`. The site deploys with `npm ci`, so keep `docs/package-lock.json` in sync with `docs/package.json`.
 
