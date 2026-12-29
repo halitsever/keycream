@@ -11,6 +11,9 @@ final class AppController {
     private(set) var isMonitoring = false
     private(set) var isRecordingShortcut = false
     private(set) var launchAtLoginStatus = SMAppService.mainApp.status
+    private(set) var isAddingPack = false
+    /** String key of the message shown under the packs until the next try. */
+    private(set) var packErrorKey: String?
     private(set) var updateState = Updater.State.idle
     /** Apps that are keeping key sounds quiet right now. */
     private(set) var backgroundAppNames: [String] = []
@@ -39,7 +42,7 @@ final class AppController {
     }
 
     func start() {
-        packs = SoundPack.bundled()
+        packs = SoundPack.all()
         outputDevices = devices.all
         do {
             player = try SoundPlayer()
@@ -67,6 +70,7 @@ final class AppController {
         applyOutputDevice()
         backgroundApps.isEnabled = preferences.backgroundMode
         applyVolume()
+        player?.isNatural = preferences.naturalSound
         loadSelectedPack()
         applyAppearance()
 
@@ -93,12 +97,65 @@ final class AppController {
         preferences.isEnabled.toggle()
     }
 
-    /** A few keys in a row, so choosing a pack or a volume lets you hear it. Plays even while sounds are off. */
+    /** A key on the left, one on the right and the space bar, so choosing a pack or a volume lets you hear it. Plays even while sounds are off. */
     func playPreview() {
-        for (index, code) in ["30", "31", "57"].enumerated() {
+        for (index, code) in ["30", "36", "57"].enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.11 * Double(index)) { [weak self] in
                 self?.player?.play(code: code)
             }
+        }
+    }
+
+    func choosePackToAdd() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.zip, .folder]
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = true
+        panel.prompt = Localization.string("pack_add_prompt")
+        guard panel.runModal() == .OK else { return }
+        addPacks(from: panel.urls)
+    }
+
+    /** Switches to the added pack, so you hear right away whether it's the one you wanted. */
+    func addPacks(from sources: [URL]) {
+        guard !isAddingPack else { return }
+        isAddingPack = true
+        packErrorKey = nil
+        Task {
+            var added: [SoundPack] = []
+            for source in sources {
+                do {
+                    added += try await SoundPackImporter.install(from: source)
+                } catch {
+                    print("Couldn't add \(source.lastPathComponent): \(error)")
+                    packErrorKey = (error as? SoundPackImporter.Failure)?.messageKey ?? "pack_error_failed"
+                }
+            }
+            isAddingPack = false
+            packs = SoundPack.all()
+            guard let pack = added.last else { return }
+            if load(pack.id) {
+                preferences.soundPackID = pack.id
+                playPreview()
+            } else {
+                try? FileManager.default.removeItem(at: pack.directory)
+                packs = SoundPack.all()
+                packErrorKey = "pack_error_no_sounds"
+            }
+        }
+    }
+
+    func removePack(_ pack: SoundPack) {
+        guard pack.isImported else { return }
+        do {
+            try FileManager.default.trashItem(at: pack.directory, resultingItemURL: nil)
+        } catch {
+            print("Couldn't remove sound pack \(pack.id): \(error)")
+            return
+        }
+        packs = SoundPack.all()
+        if preferences.soundPackID == pack.id {
+            preferences.soundPackID = SoundPack.defaultID
         }
     }
 
@@ -176,6 +233,7 @@ final class AppController {
         switch setting {
         case .enabled, .toggleShortcut: updateMonitoring()
         case .volume: applyVolume()
+        case .naturalSound: player?.isNatural = preferences.naturalSound
         case .soundPack: loadSelectedPack()
         case .outputDevice: applyOutputDevice()
         case .backgroundMode: backgroundApps.isEnabled = preferences.backgroundMode

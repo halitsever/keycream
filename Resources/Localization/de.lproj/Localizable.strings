@@ -64,3 +64,14 @@
 "feel_linear" = "Linear";
 "feel_tactile" = "Taktil";
 "feel_clicky" = "Klickend";
+"packs_yours" = "Deine Pakete";
+"pack_add" = "Paket hinzufügen …";
+"pack_add_prompt" = "Hinzufügen";
+"pack_add_hint" = "Ziehe ein Mechvibes-Paket als ZIP-Datei oder Ordner hierher oder wähle eines aus.";
+"pack_remove" = "Paket in den Papierkorb legen";
+"pack_error_not_found" = "Dort wurde kein Soundpaket gefunden. Zu einem Paket gehört eine config.json neben den Sounds.";
+"pack_error_no_sounds" = "Dieses Paket enthält keine Tastentöne, die KeyCream abspielen kann.";
+"pack_error_ogg" = "Dieses Paket verwendet OGG-Sounds, die diese macOS-Version nicht öffnen kann.";
+"pack_error_failed" = "Das Paket konnte nicht hinzugefügt werden. Versuche es noch einmal.";
+"natural_sound" = "Natürlicher Klang";
+"natural_sound_hint" = "Linke Tasten klingen von links, rechte von rechts. Jeder Anschlag klingt ein wenig anders.";

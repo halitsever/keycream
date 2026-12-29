@@ -64,3 +64,14 @@
 "feel_linear" = "Lineer";
 "feel_tactile" = "Taktil";
 "feel_clicky" = "Klikli";
+"packs_yours" = "Paketleriniz";
+"pack_add" = "Paket Ekle…";
+"pack_add_prompt" = "Ekle";
+"pack_add_hint" = "Bir Mechvibes paketini ZIP dosyası veya klasör olarak buraya sürükleyin ya da seçin.";
+"pack_remove" = "Paketi Çöp Sepeti’ne Taşı";
+"pack_error_not_found" = "Orada ses paketi bulunamadı. Bir pakette seslerin yanında config.json dosyası olur.";
+"pack_error_no_sounds" = "Bu pakette KeyCream’in çalabileceği klavye sesi yok.";
+"pack_error_ogg" = "Bu paketin sesleri OGG biçiminde ve bu macOS sürümü OGG açamıyor.";
+"pack_error_failed" = "Paket eklenemedi. Yeniden deneyin.";
+"natural_sound" = "Doğal ses";
+"natural_sound_hint" = "Soldaki tuşlar soldan, sağdaki tuşlar sağdan duyulur. Her basış biraz farklı çıkar.";

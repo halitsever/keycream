@@ -64,3 +64,14 @@
 "feel_linear" = "خطي";
 "feel_tactile" = "لمسي";
 "feel_clicky" = "نقري";
+"packs_yours" = "حزمك";
+"pack_add" = "إضافة حزمة…";
+"pack_add_prompt" = "إضافة";
+"pack_add_hint" = "أفلِت حزمة Mechvibes هنا كملف ZIP أو مجلد، أو اختر واحدة.";
+"pack_remove" = "نقل الحزمة إلى سلة المهملات";
+"pack_error_not_found" = "لم يُعثر على حزمة أصوات. تحتوي الحزمة على ملف config.json بجانب أصواتها.";
+"pack_error_no_sounds" = "لا تحتوي هذه الحزمة على أصوات مفاتيح يمكن لـ KeyCream تشغيلها.";
+"pack_error_ogg" = "تستخدم هذه الحزمة أصوات OGG، ولا يمكن لهذا الإصدار من macOS فتحها.";
+"pack_error_failed" = "تعذّرت إضافة الحزمة. حاول مرة أخرى.";
+"natural_sound" = "صوت طبيعي";
+"natural_sound_hint" = "تُسمع المفاتيح اليسرى من اليسار واليمنى من اليمين، ويختلف صوت كل ضغطة قليلًا.";

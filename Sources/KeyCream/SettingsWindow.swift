@@ -222,6 +222,7 @@ private struct SoundSettings: View {
         Form {
             Section {
                 PackPicker(app: app, preferences: preferences)
+                AddPackRow(app: app)
             } header: {
                 Text(L("sound_pack"))
             } footer: {
@@ -259,6 +260,9 @@ private struct SoundSettings: View {
                         Text(String(format: L("output_device_disconnected"), name)).tag(preferences.outputDeviceUID)
                     }
                 }
+                Toggle(isOn: naturalSound) {
+                    RowLabel(L("natural_sound"), detail: L("natural_sound_hint"))
+                }
                 Toggle(isOn: $preferences.backgroundMode) {
                     VStack(alignment: .leading, spacing: 4) {
                         RowLabel(L("background_mode"), detail: L("background_mode_hint"))
@@ -275,7 +279,18 @@ private struct SoundSettings: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: pageWidth, height: 590)
+        .frame(width: pageWidth, height: 640)
+        .dropDestination(for: URL.self) { urls, _ in
+            app.addPacks(from: urls)
+            return true
+        }
+    }
+
+    private var naturalSound: Binding<Bool> {
+        Binding(get: { preferences.naturalSound }, set: { isOn in
+            preferences.naturalSound = isOn
+            app.playPreview()
+        })
     }
 
     private var volume: Binding<Double> {
@@ -313,14 +328,15 @@ private struct PackPicker: View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(groups, id: \.title) { group in
                 VStack(alignment: .leading, spacing: 6) {
-                    if !group.title.isEmpty {
-                        Text(group.title).font(.caption).foregroundStyle(.secondary)
-                    }
+                    Text(group.title).font(.caption).foregroundStyle(.secondary)
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
                         ForEach(group.packs, id: \.id) { pack in
                             PackCard(pack: pack, isSelected: pack.id == app.loadedPackID) {
                                 preferences.soundPackID = pack.id
                                 app.playPreview()
+                            }
+                            .overlay(alignment: .topTrailing) {
+                                if pack.isImported { removeButton(pack) }
                             }
                         }
                     }
@@ -330,15 +346,54 @@ private struct PackPicker: View {
         .padding(.vertical, 4)
     }
 
-    /** A pack KeyCream doesn't ship has no feel, so it goes last without a heading. */
+    private func removeButton(_ pack: SoundPack) -> some View {
+        Button {
+            app.removePack(pack)
+        } label: {
+            Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+        }
+        .buttonStyle(.borderless)
+        .padding(4)
+        .help(L("pack_remove"))
+        .accessibilityLabel("\(L("pack_remove")): \(pack.name)")
+    }
+
+    /** The feel of an added pack isn't known, so those go last. */
     private var groups: [(title: String, packs: [SoundPack])] {
         var groups = SoundPack.Feel.allCases.compactMap { feel -> (title: String, packs: [SoundPack])? in
             let packs = app.packs.filter { $0.look?.feel == feel }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             return packs.isEmpty ? nil : (L(feel.titleKey), packs)
         }
         let others = app.packs.filter { $0.look == nil }
-        if !others.isEmpty { groups.append(("", others)) }
+        if !others.isEmpty { groups.append((L("packs_yours"), others)) }
         return groups
+    }
+}
+
+private struct AddPackRow: View {
+    let app: AppController
+
+    var body: some View {
+        LabeledContent {
+            if app.isAddingPack {
+                ProgressView().controlSize(.small)
+            } else {
+                Button(L("pack_add")) { app.choosePackToAdd() }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("pack_add_hint"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let key = app.packErrorKey {
+                    Label(L(key), systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
     }
 }
 

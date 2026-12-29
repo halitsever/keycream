@@ -64,3 +64,14 @@
 "feel_linear" = "Linear";
 "feel_tactile" = "Tactile";
 "feel_clicky" = "Clicky";
+"packs_yours" = "Your Packs";
+"pack_add" = "Add Pack…";
+"pack_add_prompt" = "Add";
+"pack_add_hint" = "Drop a Mechvibes pack here as a ZIP file or folder, or choose one.";
+"pack_remove" = "Move Pack to Trash";
+"pack_error_not_found" = "No sound pack found there. A pack has a config.json file next to its sounds.";
+"pack_error_no_sounds" = "That pack has no keyboard sounds KeyCream can play.";
+"pack_error_ogg" = "That pack uses OGG sounds, which this version of macOS can’t open.";
+"pack_error_failed" = "Couldn’t add the pack. Try again.";
+"natural_sound" = "Natural Sound";
+"natural_sound_hint" = "Keys on the left play from the left and keys on the right from the right. Every press sounds slightly different.";

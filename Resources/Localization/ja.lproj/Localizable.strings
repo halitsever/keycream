@@ -64,3 +64,14 @@
 "feel_linear" = "リニア";
 "feel_tactile" = "タクタイル";
 "feel_clicky" = "クリッキー";
+"packs_yours" = "追加したパック";
+"pack_add" = "パックを追加…";
+"pack_add_prompt" = "追加";
+"pack_add_hint" = "MechvibesのパックをZIPファイルまたはフォルダでここにドロップするか、選択してください。";
+"pack_remove" = "パックをゴミ箱に入れる";
+"pack_error_not_found" = "サウンドパックが見つかりません。パックには音声ファイルと一緒にconfig.jsonが入っています。";
+"pack_error_no_sounds" = "このパックには、KeyCreamで再生できるキー音がありません。";
+"pack_error_ogg" = "このパックの音声はOGG形式で、このバージョンのmacOSでは開けません。";
+"pack_error_failed" = "パックを追加できませんでした。もう一度お試しください。";
+"natural_sound" = "自然なサウンド";
+"natural_sound_hint" = "左のキーは左から、右のキーは右から聞こえます。打つたびに音が少しずつ変わります。";
