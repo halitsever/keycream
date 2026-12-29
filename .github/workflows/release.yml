@@ -46,14 +46,13 @@ jobs:
           if [ -z "$LAST" ]; then PATCH=0; else PATCH=$(( ${LAST##*.} + 1 )); fi
           echo "version=$BASE.$PATCH" >> "$GITHUB_OUTPUT"
 
+      # Fails instead of shipping an ad-hoc build: signed copies refuse to update to one, and it loses Input Monitoring.
       - name: Import signing certificate
         id: signing
         run: |
-          if [ -z "$MACOS_CERTIFICATE_P12" ]; then
-            echo "::warning::No signing certificate configured, the release will be ad-hoc signed and not notarized."
-            echo "identity=-" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          for NAME in MACOS_CERTIFICATE_P12 MACOS_CERTIFICATE_PASSWORD APPLE_API_KEY_P8 APPLE_API_KEY_ID APPLE_API_ISSUER_ID; do
+            if [ -z "${!NAME}" ]; then echo "::error::The secret $NAME is missing, see AGENTS.md."; exit 1; fi
+          done
           KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
           KEYCHAIN_PASSWORD=$(uuidgen)
           echo "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
@@ -65,16 +64,9 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/certificate.p12"
           IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | awk -F'"' '/Developer ID Application/ { print $2; exit }')
-          if [ -n "$IDENTITY" ]; then
-            echo "notarize=true" >> "$GITHUB_OUTPUT"
-          else
-            # A self-signed certificate isn't trusted, so only the listing without -v shows it.
-            IDENTITY=$(security find-identity -p codesigning "$KEYCHAIN" | awk '$1 == "1)" { print $2; exit }')
-            if [ -z "$IDENTITY" ]; then
-              echo "::error::MACOS_CERTIFICATE_P12 holds no code signing certificate."
-              exit 1
-            fi
-            echo "::warning::The certificate isn't a Developer ID Application certificate, so the release is signed but not notarized."
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::MACOS_CERTIFICATE_P12 holds no valid Developer ID Application certificate."
+            exit 1
           fi
           echo "identity=$IDENTITY" >> "$GITHUB_OUTPUT"
 
@@ -87,8 +79,6 @@ jobs:
         run: ./build.sh
 
       - name: Notarize
-        id: notarize
-        if: steps.signing.outputs.notarize == 'true'
         run: |
           KEY="$RUNNER_TEMP/AuthKey.p8"
           echo "$APPLE_API_KEY_P8" | base64 --decode > "$KEY"
@@ -104,7 +94,7 @@ jobs:
           fi
           xcrun stapler staple build/KeyCream.app
           rm "$KEY"
-          echo "notarized=true" >> "$GITHUB_OUTPUT"
+          spctl --assess --type execute --verbose build/KeyCream.app
 
       - name: Package
         id: package
@@ -118,15 +108,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-          NOTARIZED: ${{ steps.notarize.outputs.notarized }}
         run: |
           {
             echo "Download **KeyCream-$VERSION.zip** below, unzip it and move KeyCream to your Applications folder. Runs on macOS 14 or later, Apple Silicon and Intel."
             echo
-            if [ "$NOTARIZED" != "true" ]; then
-              echo "This build is not notarized, so macOS blocks the first launch. See [Installation](https://github.com/halitsever/keycream#installation) for the one-time steps."
-              echo
-            fi
+            echo "Signed with a Developer ID and notarized by Apple."
+            echo
             echo "SHA-256: \`${{ steps.package.outputs.sha256 }}\`"
           } > notes.md
           gh release create "v$VERSION" "${{ steps.package.outputs.zip }}" \
