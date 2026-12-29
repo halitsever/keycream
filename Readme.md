@@ -22,12 +22,13 @@ Mechanical keyboard sounds for your Mac: a free, open-source macOS menu bar app 
 - [**Every key sounds right**](https://projects.halit.org/keycream/#how) - letters, Space, Return, Delete, the modifiers and the function row each play their own recording.
 - [**Even volume**](https://projects.halit.org/keycream/#how) - every key is leveled when a pack loads, so no single key is suddenly louder than the rest.
 - [**Natural typing**](https://projects.halit.org/keycream/#how) - holding a key plays one click, and fast typing overlaps instead of cutting off.
+- [**Natural sound**](https://projects.halit.org/keycream/guide/usage#natural-sound) - keys on the left play from the left, keys on the right from the right, and no two presses sound quite the same.
 - [**Menu bar only**](https://projects.halit.org/keycream/#using) - no Dock icon, it opens at login and remembers your settings.
 - [**Steps back when needed**](https://projects.halit.org/keycream/guide/usage#lower-during-calls-and-media) - can drop to 5% while Zoom, Teams, Spotify and similar apps are open, play on an output of your choice, and turn on or off with a shortcut from any app.
 - [**12 languages**](https://projects.halit.org/keycream/guide/usage#languages) - follows your Mac's language, or pick one in Settings.
 - [**Private**](https://projects.halit.org/keycream/guide/privacy) - reads only which key went down, never what you type, and only goes online to check GitHub for updates.
 - [**Updates itself**](https://projects.halit.org/keycream/guide/installation#update) - asks when a new release is out and installs it with one click.
-- [**Your own packs**](https://projects.halit.org/keycream/guide/sound-packs#adding-your-own-pack) - KeyCream reads the Mechvibes pack format, so you can add any pack you like.
+- [**Your own packs**](https://projects.halit.org/keycream/guide/sound-packs#adding-your-own-pack) - drop a Mechvibes keyboard pack on Settings to add it, as a ZIP file or a folder.
 
 <p align="center" >
 <img src="https://halitsever-api.vercel.app/api/installation"/>

@@ -15,7 +15,9 @@ final class SoundPlayer {
     /** Each player's sound gain, kept so a volume change also reaches sounds still playing. */
     private var playerGains: [Float] = []
     private var nextPlayer = 0
-    private var sounds: [String: PreparedSound] = [:]
+    /** Sounds by scan code. A key with several plays a random one each time. */
+    private var sounds: [String: [PreparedSound]] = [:]
+    private var fallback: [PreparedSound] = []
     private var configObserver: NSObjectProtocol?
 
     /** Player volume goes above 1 when a quiet file needs boosting, so the user level is applied per play. */
@@ -26,6 +28,14 @@ final class SoundPlayer {
             }
         }
     }
+
+    /** Pans each key to its side of the keyboard and varies the pitch of every press a little. */
+    var isNatural = false
+
+    /** How far the outermost keys are panned. Less than 1, so they are still heard in both ears. */
+    private static let panWidth: Float = 0.5
+    /** Either way, so a repeated key doesn't sound like a copy of itself. */
+    private static let pitchVariation = 0.025
 
     /** nil plays through the system default output. */
     private(set) var outputDevice: AudioObjectID?
@@ -57,40 +67,42 @@ final class SoundPlayer {
     /** Replaces the current sounds only when the whole pack loads, so a broken pack keeps the old one playing. */
     func load(_ pack: SoundPack) throws {
         let config = pack.config
-        let packVolume = Float(config.recommendedVolume ?? 1.0)
-        var loaded: [String: PreparedSound] = [:]
-
-        switch config.keyDefineType {
-        case .multi:
-            var fileSounds: [String: PreparedSound] = [:]
-            for (code, definition) in config.defines {
-                guard case let .file(name)? = definition else { continue }
-                if fileSounds[name] == nil {
-                    let raw = try Self.loadBuffer(pack.directory.appendingPathComponent(name))
-                    fileSounds[name] = try Self.prepare(raw, format: format, packVolume: packVolume)
-                }
-                loaded[code] = fileSounds[name]
-            }
-        case .single:
-            let source = try Self.loadBuffer(pack.directory.appendingPathComponent(config.sound))
-            let sampleRate = source.format.sampleRate
-            for (code, definition) in config.defines {
-                guard case let .range(startMs, durationMs)? = definition, durationMs > 0 else { continue }
-                let start = Int(sampleRate * (startMs / 1000))
-                let length = Int(sampleRate * (durationMs / 1000))
-                guard length > 0, start + length <= Int(source.frameLength),
-                      let slice = Self.copy(source, from: start, length: length) else { continue }
-                loaded[code] = try Self.prepare(slice, format: format, packVolume: packVolume)
+        var sources: [String: AVAudioPCMBuffer] = [:]
+        var prepared: [SoundPackConfig.Clip: PreparedSound] = [:]
+        var firstError: Error?
+        // Packs people make often name a missing file or two. Only the keys that use one stay silent.
+        for file in config.files {
+            do {
+                guard let url = pack.url(for: file) else { throw Self.error("\(file) is outside the pack") }
+                sources[file] = try Self.loadBuffer(url)
+            } catch {
+                print("Skipping \(file) in \(config.name): \(error)")
+                firstError = firstError ?? error
             }
         }
+        func sounds(for clips: [SoundPackConfig.Clip]) throws -> [PreparedSound] {
+            try clips.compactMap { clip in
+                if let sound = prepared[clip] { return sound }
+                guard let source = sources[clip.file], let raw = Self.part(clip.span, of: source) else { return nil }
+                let sound = try Self.prepare(raw, format: format, packVolume: Float(config.recommendedVolume))
+                prepared[clip] = sound
+                return sound
+            }
+        }
+        let loaded = try config.clips.mapValues(sounds(for:)).filter { !$0.value.isEmpty }
+        let loadedFallback = try sounds(for: config.fallback)
 
-        guard !loaded.isEmpty else { throw Self.error("\(config.name) has no playable sounds") }
-        sounds = loaded
+        guard !loaded.isEmpty || !loadedFallback.isEmpty else {
+            throw firstError ?? Self.error("\(config.name) has no playable sounds")
+        }
+        self.sounds = loaded
+        fallback = loadedFallback
         print("Loaded \(config.name): \(loaded.count) keys")
     }
 
     func play(code: String) {
-        guard let sound = sounds[code] else { return }
+        let choices = sounds[code] ?? KeyCodeMap.alternative(to: code).flatMap { sounds[$0] } ?? fallback
+        guard let sound = choices.randomElement() else { return }
         if !engine.isRunning { restartEngine() }
 
         let player = players[nextPlayer]
@@ -98,7 +110,9 @@ final class SoundPlayer {
         nextPlayer = (nextPlayer + 1) % players.count
         player.stop()
         player.volume = sound.gain * volume
-        player.scheduleBuffer(sound.buffer, at: nil)
+        player.pan = isNatural ? KeyCodeMap.position(of: code) * Self.panWidth : 0
+        let speed = isNatural ? Double.random(in: 1 - Self.pitchVariation...1 + Self.pitchVariation) : 1
+        player.scheduleBuffer(Self.resampled(sound.buffer, speed: speed) ?? sound.buffer, at: nil)
         player.play()
     }
 
@@ -139,7 +153,40 @@ final class SoundPlayer {
         }
     }
 
+    /** A few percent faster plays higher, slower plays lower. Cubic, since a straight line between samples dulls the click. */
+    private static func resampled(_ buffer: AVAudioPCMBuffer, speed: Double) -> AVAudioPCMBuffer? {
+        let count = Int(buffer.frameLength)
+        let length = Int(Double(count) / speed)
+        guard speed != 1, count > 3, let source = buffer.floatChannelData,
+              let output = AVAudioPCMBuffer(pcmFormat: buffer.format, frameCapacity: AVAudioFrameCount(length)),
+              let destination = output.floatChannelData else { return nil }
+        output.frameLength = AVAudioFrameCount(length)
+        for channel in 0..<Int(buffer.format.channelCount) {
+            let input = source[channel], result = destination[channel]
+            for i in 0..<length {
+                let position = Double(i) * speed
+                let index = min(Int(position), count - 1)
+                let t = Float(position - Double(index))
+                let a = input[max(index - 1, 0)], b = input[index]
+                let c = input[min(index + 1, count - 1)], d = input[min(index + 2, count - 1)]
+                result[i] = b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
+            }
+        }
+        return output
+    }
+
     // MARK: - Loading
+
+    /** nil plays the whole recording. A part that runs past the end stops there. */
+    private static func part(_ span: SoundPackConfig.Span?, of source: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
+        // prepare() may change the buffer it gets, and other clips read from this one.
+        guard let span else { return copy(source, from: 0, length: Int(source.frameLength)) }
+        let total = Double(source.frameLength)
+        let start = source.format.sampleRate * span.startMs / 1000
+        let end = min(source.format.sampleRate * span.endMs / 1000, total)
+        guard start >= 0, start < total, end > start else { return nil }
+        return copy(source, from: Int(start), length: Int(end) - Int(start))
+    }
 
     private static func prepare(_ raw: AVAudioPCMBuffer, format: AVAudioFormat, packVolume: Float) throws -> PreparedSound {
         let converted = try convert(raw, to: format)

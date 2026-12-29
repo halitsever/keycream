@@ -33,7 +33,13 @@ Each pack folder includes its license, and [THIRD_PARTY_NOTICES.md](https://gith
 
 ## Adding your own pack
 
-KeyCream reads the Mechvibes pack format. To add a pack, [build KeyCream from source](/guide/building) with the pack folder placed in `Resources/SoundPacks/`. It appears in the menu under the `name` from its `config.json`.
+Open **Settings → Sound** and drop a Mechvibes pack anywhere on the page, as a ZIP file or a folder. You can also click **Add Pack…** and choose one. KeyCream switches to the new pack and plays a few keys. The pack is listed under **Your Packs**, by the `name` in its `config.json`.
+
+A folder with several packs adds all of them. To remove a pack, click the × on its card, which moves it to the Trash. Your packs stay in place when KeyCream updates. They are kept in `~/Library/Application Support/KeyCream/SoundPacks`.
+
+KeyCream takes only the `config.json` and the sounds it names. Mouse sounds and key release sounds are left out.
+
+### Making a pack
 
 A pack folder holds a `config.json` and its audio files. There are two kinds.
 
@@ -66,7 +72,11 @@ A pack folder holds a `config.json` and its audio files. There are two kinds.
 }
 ```
 
-The numbers are PC keyboard scan codes, the same ones Mechvibes uses: `30` is <kbd>A</kbd>, `57` is <kbd>space</kbd> and `28` is <kbd>return</kbd>. Use WAV, AIFF or another format macOS can play. OGG files need converting first.
+The numbers are PC keyboard scan codes, the same ones Mechvibes uses: `30` is <kbd>A</kbd>, `57` is <kbd>space</kbd> and `28` is <kbd>return</kbd>. If a key names several recordings, such as `"30": "a_{0-4}.wav"`, each press plays one of them at random.
+
+KeyCream also reads the newer format that Mechvibes 3 uses, with `definitions` and key names such as `KeyA`.
+
+Use WAV, AIFF, MP3 or another format macOS can play. Many Mechvibes packs use OGG, which only recent versions of macOS open. If yours can't, KeyCream says so, and converting the sounds to WAV fixes it.
 
 ::: warning
 Packs you want to share in a pull request must allow redistribution, for example under the MIT License. See [Contributing](https://github.com/halitsever/keycream/blob/main/CONTRIBUTING.md#sound-packs).

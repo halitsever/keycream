@@ -64,3 +64,14 @@
 "feel_linear" = "리니어";
 "feel_tactile" = "택타일";
 "feel_clicky" = "클릭";
+"packs_yours" = "추가한 팩";
+"pack_add" = "팩 추가…";
+"pack_add_prompt" = "추가";
+"pack_add_hint" = "Mechvibes 팩을 ZIP 파일이나 폴더로 여기에 끌어다 놓거나 선택하세요.";
+"pack_remove" = "팩을 휴지통으로 이동";
+"pack_error_not_found" = "사운드 팩을 찾을 수 없습니다. 팩에는 소리 파일과 함께 config.json 파일이 있습니다.";
+"pack_error_no_sounds" = "이 팩에는 KeyCream에서 재생할 수 있는 키보드 소리가 없습니다.";
+"pack_error_ogg" = "이 팩은 OGG 소리를 사용하며, 이 버전의 macOS에서는 열 수 없습니다.";
+"pack_error_failed" = "팩을 추가할 수 없습니다. 다시 시도하세요.";
+"natural_sound" = "자연스러운 소리";
+"natural_sound_hint" = "왼쪽 키는 왼쪽에서, 오른쪽 키는 오른쪽에서 들립니다. 누를 때마다 소리가 조금씩 달라집니다.";

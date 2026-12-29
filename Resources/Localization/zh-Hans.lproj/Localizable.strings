@@ -64,3 +64,14 @@
 "feel_linear" = "线性";
 "feel_tactile" = "段落";
 "feel_clicky" = "有声";
+"packs_yours" = "你的声音包";
+"pack_add" = "添加声音包…";
+"pack_add_prompt" = "添加";
+"pack_add_hint" = "将 Mechvibes 声音包（ZIP 文件或文件夹）拖到这里，或选取一个。";
+"pack_remove" = "将声音包移到废纸篓";
+"pack_error_not_found" = "未找到声音包。声音包中应有 config.json 文件和声音文件。";
+"pack_error_no_sounds" = "这个声音包中没有 KeyCream 可以播放的键盘声音。";
+"pack_error_ogg" = "这个声音包使用 OGG 声音，此版本的 macOS 无法打开。";
+"pack_error_failed" = "无法添加声音包，请重试。";
+"natural_sound" = "自然音效";
+"natural_sound_hint" = "左侧按键的声音来自左边，右侧按键的声音来自右边。每次按键的声音都略有不同。";

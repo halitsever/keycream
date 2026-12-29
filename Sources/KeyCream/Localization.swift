@@ -7,7 +7,7 @@ enum Localization {
         ("es", "Español"), ("pt", "Português"), ("ru", "Русский"), ("ja", "日本語"),
         ("ko", "한국어"), ("zh-Hans", "简体中文"), ("ar", "العربية"), ("hi", "हिन्दी"),
     ]
-    private static let fallback = "tr"
+    private static let fallback = "en"
     /** Same key System Settings writes for a per-app language, so both stay in sync. */
     private static let appleLanguagesKey = "AppleLanguages"
 

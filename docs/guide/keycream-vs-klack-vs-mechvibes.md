@@ -46,7 +46,9 @@ KeyCream is a native menu bar app with seven recorded switches: NovelKeys Cream,
 
 It can drop to 5% volume while Zoom, Teams, Spotify and similar apps are open, plays on the output you choose, and comes in 12 languages. [Download it here](/guide/installation), or [type on all seven switches](/sounds) in your browser first.
 
-**Limits:** it plays a sound when a key goes down but not when it comes up. There is no spatial audio, and adding your own pack means [building the app from source](/guide/building).
+Keys on the left play from the left and keys on the right from the right, with a small pitch change on every press. You can [add Mechvibes packs](/guide/sound-packs#adding-your-own-pack) from a ZIP file or a folder.
+
+**Limits:** it plays a sound when a key goes down but not when it comes up, and it has no mouse sounds.
 
 ## Mechvibes: the most sounds
 
@@ -82,7 +84,7 @@ Klack's makers record over 100 audio files for each switch. It plays the key goi
 | Source code | Open, MIT | Not published | Open, MIT |
 | Systems | Mac | Mac | Windows, Mac, Linux |
 | Included switches | 7 | 7 | 10 keyboard and 4 mouse packs |
-| Your own packs | By building from source | Not listed | Yes, from a ZIP file |
+| Your own packs | Yes, from a ZIP file or folder | Not listed | Yes, from a ZIP file |
 | Key release sound | No | Yes | If the pack has one |
 | Mouse sounds | No | Not listed | Yes |
 | First launch | Opens normally, notarized | App Store install | One confirmation |

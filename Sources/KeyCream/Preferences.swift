@@ -6,7 +6,7 @@ import Observation
 final class Preferences {
     enum Setting {
         case enabled, volume, soundPack, outputDevice, backgroundMode
-        case toggleShortcut, menuBarIcon, appearance, checksForUpdates, language
+        case naturalSound, toggleShortcut, menuBarIcon, appearance, checksForUpdates, language
     }
 
     enum Appearance: String, CaseIterable {
@@ -22,6 +22,7 @@ final class Preferences {
         static let outputDeviceUID = "outputDeviceUID"
         static let outputDeviceName = "outputDeviceName"
         static let backgroundMode = "backgroundMode"
+        static let naturalSound = "naturalSound"
         static let toggleShortcut = "toggleShortcut"
         static let showsNameInMenuBar = "showsNameInMenuBar"
         static let dimsMenuBarIcon = "dimsMenuBarIcon"
@@ -63,6 +64,10 @@ final class Preferences {
         didSet { save(backgroundMode, Key.backgroundMode, .backgroundMode) }
     }
 
+    var naturalSound: Bool {
+        didSet { save(naturalSound, Key.naturalSound, .naturalSound) }
+    }
+
     var toggleShortcut: Shortcut? {
         didSet {
             let data = toggleShortcut.flatMap { try? JSONEncoder().encode($0) }
@@ -100,9 +105,13 @@ final class Preferences {
         isEnabled = defaults.object(forKey: Key.enabled) as? Bool ?? true
         if let savedVolume = defaults.object(forKey: Key.volume) as? Float {
             volume = savedVolume
+            // Installed before this setting existed, so keep the sound the user is used to.
+            naturalSound = defaults.object(forKey: Key.naturalSound) as? Bool ?? false
         } else {
             // Saved right away so a later change to the default never moves an existing install.
             volume = Self.defaultVolume
+            naturalSound = true
+            defaults.set(true, forKey: Key.naturalSound)
             defaults.set(Self.defaultVolume, forKey: Key.volume)
             print("Set default volume to Medium: \(Self.defaultVolume)")
         }
