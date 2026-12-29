@@ -15,19 +15,9 @@ KeyCream runs on macOS 14 Sonoma or later, on both Apple Silicon and Intel Macs.
 
 ## Open it for the first time
 
-Double-click KeyCream in Applications. If macOS says it can't check the app for malicious software, confirm it once:
+Double-click KeyCream in Applications. macOS asks once whether to open an app downloaded from the internet. Click **Open**.
 
-1. Open **System Settings** and go to **Privacy & Security**.
-2. Scroll down to the message about KeyCream and click **Open Anyway**.
-3. Confirm with your password or Touch ID.
-
-If you prefer Terminal, this does the same:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/KeyCream.app
-```
-
-After the first launch, KeyCream opens normally.
+Releases from 0.1.9 on are signed with a Developer ID and notarized by Apple.
 
 ## Allow keyboard access
 
@@ -54,7 +44,7 @@ To look right away, choose **Check for Updates…** from the menu. To stop the c
 
 If KeyCream can't replace itself, for example because it sits in a folder you can't write to, it offers to open the release page. Download the new release there and replace the old KeyCream in Applications.
 
-Every release from 0.1.5 on is signed with the same certificate, so macOS keeps the Input Monitoring permission across updates. Coming from 0.1.4 or earlier, it may ask one more time. If KeyCream stays silent after that update, select it in the Input Monitoring list, remove it with the **−** button, then add it back or reopen KeyCream.
+Every release from 0.1.9 on is signed with the same Developer ID, so macOS keeps the Input Monitoring permission across updates. Coming from 0.1.8 or earlier, it asks one more time. If KeyCream stays silent after that update, select it in the Input Monitoring list, remove it with the **−** button, then add it back or reopen KeyCream.
 
 ## Uninstall
 

@@ -27,7 +27,7 @@ tccutil reset ListenEvent com.halit.keycream
 
 ## macOS says KeyCream can't be opened
 
-That's the first-launch check for apps from outside the App Store. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. [Installation](/guide/installation#open-it-for-the-first-time) has the details.
+KeyCream 0.1.8 and earlier were not notarized by Apple, so macOS blocks their first launch. Download the [latest release](https://github.com/halitsever/keycream/releases/latest) and replace KeyCream in Applications.
 
 ## It doesn't start when I log in
 

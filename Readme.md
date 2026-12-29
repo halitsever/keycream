@@ -35,13 +35,7 @@ Mechanical keyboard sounds for your Mac: a free, open-source macOS menu bar app 
 
 Download **KeyCream-x.y.z.zip** from the [latest release](https://github.com/halitsever/keycream/releases/latest), unzip it and move KeyCream to Applications. It needs macOS 14 or later and runs on Apple Silicon and Intel Macs.
 
-If macOS blocks the first launch, click **Open Anyway** under **System Settings → Privacy & Security**, or run:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/KeyCream.app
-```
-
-Then turn on KeyCream under **Privacy & Security → Input Monitoring**. The [installation guide](https://projects.halit.org/keycream/guide/installation) covers every step.
+Releases are signed with a Developer ID and notarized by Apple. Open KeyCream and turn it on under **System Settings → Privacy & Security → Input Monitoring**. The [installation guide](https://projects.halit.org/keycream/guide/installation) covers every step.
 
 To build it yourself you need Xcode 15.3 or later:
 

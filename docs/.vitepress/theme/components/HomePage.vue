@@ -30,7 +30,7 @@ const neverDoes = ['Store your key presses', 'Turn them into text', 'Send your k
 
 const steps = [
   { title: 'Download and unzip', text: 'Get the latest release from GitHub. It runs on macOS 14 or later.' },
-  { title: 'Move it to Applications', text: 'Open it from there. If macOS won’t open it yet, click Open Anyway under Privacy & Security, or run the Terminal command.' },
+  { title: 'Move it to Applications', text: 'Open it from there. Releases are signed with a Developer ID and notarized by Apple.' },
   { title: 'Allow keyboard access', text: 'Turn on KeyCream under Privacy & Security, Input Monitoring. Sounds start within a few seconds.' },
 ]
 
@@ -207,10 +207,7 @@ onBeforeUnmount(() => {
 
         <div class="term" role="region" aria-label="Terminal commands">
           <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
-          <pre><span class="c"># If macOS blocks the first launch</span>
-<span class="p">%</span> xattr -dr com.apple.quarantine /Applications/KeyCream.app
-
-<span class="c"># Or build it yourself, with Xcode 15.3 or later</span>
+          <pre><span class="c"># Only to build it yourself, with Xcode 15.3 or later</span>
 <span class="p">%</span> git clone {{ repoUrl }}.git
 <span class="p">%</span> cd keycream &amp;&amp; ./build.sh
 <span class="p">%</span> open build/KeyCream.app<span class="caret" aria-hidden="true"></span></pre>
