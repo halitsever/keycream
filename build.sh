@@ -21,9 +21,6 @@ APP_STORE="${APP_STORE:-0}"
 if [[ "$APP_STORE" == "1" ]]; then
     # A build folder of its own, so the two variants never share compiled files.
     BUILD_FLAGS+=(-Xswiftc -DAPP_STORE --scratch-path .build/app-store)
-    # A universal build otherwise names the oldest supported macOS as its SDK, and the store refuses old SDKs.
-    MIN_MACOS=$(plutil -extract LSMinimumSystemVersion raw Info.plist)
-    BUILD_FLAGS+=(-Xlinker -platform_version -Xlinker macos -Xlinker "$MIN_MACOS" -Xlinker "$(xcrun --sdk macosx --show-sdk-version)")
 fi
 swift build "${BUILD_FLAGS[@]}"
 BIN="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)/KeyCream"
@@ -55,6 +52,11 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 rm -rf "$ICONSET"
 
 if [[ "$APP_STORE" == "1" ]]; then
+    # A universal build names the oldest supported macOS as its SDK, and the store refuses old SDKs.
+    MIN_MACOS=$(plutil -extract LSMinimumSystemVersion raw Info.plist)
+    EXECUTABLE="$APP/Contents/MacOS/KeyCream"
+    xcrun vtool -set-build-version macos "$MIN_MACOS" "$(xcrun --sdk macosx --show-sdk-version)" -replace -output "$EXECUTABLE" "$EXECUTABLE"
+
     # App Store Connect reads the Xcode and SDK versions from keys Xcode would have written.
     if XCODE=$(xcodebuild -version 2>/dev/null); then
         XCODE_VERSION=$(awk '/^Xcode/ { split($2, v, "."); printf "%02d%d%d", v[1], v[2], v[3] }' <<< "$XCODE")
