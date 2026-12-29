@@ -4,13 +4,14 @@ macOS menu bar app (Swift, AppKit, SwiftUI settings window) that plays mechanica
 
 ## Verify a change
 
-- CI runs on `macos-15` for every pull request: `UNIVERSAL=1 ./build.sh`. Run the same before pushing app changes.
+- CI runs on `macos-15-intel` for every pull request: `UNIVERSAL=1 ./build.sh`. Run the same before pushing app changes.
 - The app only builds on macOS 14+ with Xcode 15.3 or a Swift 5.10 toolchain. There is no test target.
 - For website changes: `cd docs && npm ci && npm run build`. The site deploys with `npm ci`, so keep `docs/package-lock.json` in sync with `docs/package.json`.
 
 ## Gotchas
 
 - Every push to `main` that touches app files cuts a signed GitHub release. Pushes that only change `**.md`, `docs/**`, `assets/**` and a few config paths are skipped (see `paths-ignore` in `.github/workflows/release.yml`).
+- The release workflow signs with a Developer ID, notarizes, and fails without the repository secrets `MACOS_CERTIFICATE_P12` (base64), `MACOS_CERTIFICATE_PASSWORD`, `APPLE_API_KEY_P8` (base64), `APPLE_API_KEY_ID` and `APPLE_API_ISSUER_ID`.
 - `VERSION` holds only `major.minor`. The release workflow derives the patch number from existing `v*` tags, so never write a full version into it.
 - Ad-hoc signed local builds lose the Input Monitoring permission on every rebuild: `tccutil reset ListenEvent com.halit.keycream`.
 - UI strings live in 12 `Resources/Localization/*.lproj` folders. A new string needs an entry in every `Localizable.strings`, and a new language also goes into `CFBundleLocalizations` in `Info.plist` and `Localization.languages`.

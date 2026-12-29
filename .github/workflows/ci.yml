@@ -8,7 +8,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Intel, because the arm64 macos-15 runners were out of capacity for hours. The build is universal either way.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
 
