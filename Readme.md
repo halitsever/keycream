@@ -1,10 +1,8 @@
 <p align="center" class="logo-section">
-<img src="Resources/Icons/AppIcon-1024.png" alt="KeyCream app icon" height="80" width="80"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=KeyCream">
+<img src="assets/readme-banner.webp" alt="KeyCream: mechanical keyboard sounds for Mac" width="100%"/>
 
 <p align="center">
-Mechanical keyboard sounds for your Mac: a free, open-source macOS menu bar app that plays a real switch recording for every keystroke.<br>
+Mechanical keyboard sounds for Mac: a free, open-source Mechvibes alternative for your menu bar. It plays real recordings as you type, from creamy keyboard sounds to clicky switches.<br>
 <br/>
 <br/>
 <img src="https://img.shields.io/github/sponsors/halitsever" alt="GitHub Sponsors"/>
