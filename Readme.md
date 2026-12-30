@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="Resources/Icons/AppIcon-1024.png" alt="KeyCream app icon" height="80" width="80"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=KeyCream">
+<img src="assets/readme-banner.webp" alt="KeyCream: Your Mac, but it thocks. Plays a real switch recording for every key you press." width="100%"/>
 
 <p align="center">
 Mechanical keyboard sounds for your Mac: a free, open-source macOS menu bar app that plays a real switch recording for every keystroke.<br>
