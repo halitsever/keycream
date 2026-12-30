@@ -1,8 +1,8 @@
 <p align="center" class="logo-section">
-<img src="assets/readme-banner.webp" alt="KeyCream: Your Mac, but it thocks. Plays a real switch recording for every key you press." width="100%"/>
+<img src="assets/readme-banner.webp" alt="KeyCream: mechanical keyboard sounds for Mac" width="100%"/>
 
 <p align="center">
-Mechanical keyboard sounds for your Mac: a free, open-source macOS menu bar app that plays a real switch recording for every keystroke.<br>
+Mechanical keyboard sounds for Mac: a free, open-source Mechvibes alternative that lives in your menu bar and plays creamy, linear and clicky switch sounds as you type.<br>
 <br/>
 <br/>
 <img src="https://img.shields.io/github/sponsors/halitsever" alt="GitHub Sponsors"/>
