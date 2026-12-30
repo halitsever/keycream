@@ -2,7 +2,7 @@
 <img src="assets/readme-banner.webp" alt="KeyCream: mechanical keyboard sounds for Mac" width="100%"/>
 
 <p align="center">
-Mechanical keyboard sounds for Mac: a free, open-source Mechvibes alternative that lives in your menu bar and plays creamy, linear and clicky switch sounds as you type.<br>
+Mechanical keyboard sounds for Mac: a free, open-source Mechvibes alternative for your menu bar. It plays real recordings as you type, from creamy keyboard sounds to clicky switches.<br>
 <br/>
 <br/>
 <img src="https://img.shields.io/github/sponsors/halitsever" alt="GitHub Sponsors"/>
