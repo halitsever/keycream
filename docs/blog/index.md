@@ -58,8 +58,8 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>Why antivirus and SmartScreen flag it, where to get it, checking the SHA-256 checksum, and what it sends.</p>
   </li>
   <li>
-    <a href="./cherry-mx-blue">Cherry MX Blue: the clicky switch, explained</a>
-    <p>How the two-part stem clicks, Cherry's specs and a recording.</p>
+    <a href="./cherry-mx-blue">Cherry MX Blue: type here and hear the click</a>
+    <p>Type on it in your browser, compare it with Brown and Red, and see why it clicks.</p>
   </li>
   <li>
     <a href="./cherry-mx-black">Cherry MX Black: Cherry's heavy linear switch</a>
