@@ -12,6 +12,7 @@ import MouseDpiTest from './components/MouseDpiTest.vue'
 import PackSample from './components/PackSample.vue'
 import SocdTest from './components/SocdTest.vue'
 import SoundBoard from './components/SoundBoard.vue'
+import SwitchPress from './components/SwitchPress.vue'
 
 export default {
   Layout,
@@ -25,5 +26,6 @@ export default {
     app.component('PackSample', PackSample)
     app.component('SocdTest', SocdTest)
     app.component('SoundBoard', SoundBoard)
+    app.component('SwitchPress', SwitchPress)
   },
 } satisfies Theme

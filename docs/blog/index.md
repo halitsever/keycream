@@ -34,16 +34,16 @@ Articles about how mechanical keyboard switches sound and about the apps that pl
     <p>What the word means, what changes the sound, and a NovelKeys Cream recording.</p>
   </li>
   <li>
-    <a href="./linear-keyboard-switches">Linear switches: what Cherry MX Red and Black sound like</a>
-    <p>Cherry's specs for both, and three linear recordings side by side.</p>
+    <a href="./linear-keyboard-switches">Linear keyboard switches: press five and feel the difference</a>
+    <p>Red, Black, Speed Silver and the two silent ones, with Cherry's numbers and three recordings.</p>
   </li>
   <li>
     <a href="./cherry-mx-brown">Brown switch sound: type on a Cherry MX Brown</a>
     <p>The tactile switch without a click, with Cherry's numbers and a recording.</p>
   </li>
   <li>
-    <a href="./keyboard-switch-types">Keyboard switch types: linear, tactile, clicky</a>
-    <p>The three types with a recording of each.</p>
+    <a href="./keyboard-switch-types">Keyboard switch types: what your finger feels on each one</a>
+    <p>Press nine Cherry MX switches on screen, with a color chart and a recording of each type.</p>
   </li>
   <li>
     <a href="./cherry-mx-red-vs-brown-vs-blue">Red vs brown switches: hear both and take a blind test</a>
