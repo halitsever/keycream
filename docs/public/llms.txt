@@ -31,7 +31,7 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Red vs brown switches](https://projects.halit.org/keycream/blog/cherry-mx-red-vs-brown-vs-blue): red and brown compared by feel, force and sound, with a blind test, and how blue differs
 - [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): adding a pack to Mechvibes 3, making one in the editor, fixing a pack that will not import, and the V1 and V2 formats
 - [Is Mechvibes safe?](https://projects.halit.org/keycream/blog/is-mechvibes-safe): antivirus and SmartScreen warnings, official download sources, checking SHA256SUMS.txt, permissions and telemetry
-- [Cherry MX Blue](https://projects.halit.org/keycream/blog/cherry-mx-blue): the clicky switch, its click mechanism and specs
+- [Cherry MX Blue](https://projects.halit.org/keycream/blog/cherry-mx-blue): type on the clicky switch in the browser, measured against Brown and Red, with its click mechanism and specs
 - [Cherry MX Black](https://projects.halit.org/keycream/blog/cherry-mx-black): the heavy linear switch, how it differs from Red, and the Silent Black and Clear-Top versions
 - [Clicky switches](https://projects.halit.org/keycream/blog/clicky-switches): how the click works and how it sounds
 - [Tactile vs linear switches](https://projects.halit.org/keycream/blog/tactile-vs-linear-switches): feel, specs, use cases and a frequency measurement of six recordings

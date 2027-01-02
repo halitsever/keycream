@@ -1,11 +1,15 @@
 ---
-title: "Cherry MX Blue: Sound, Specs and Feel, Explained"
+title: "Cherry MX Blue Keyboard Switch: Type and Hear It"
 titleTemplate: false
-description: "Cherry MX Blue explained: how its two-part stem makes the click, Cherry's force and travel figures, how loud it is, and a real MX Blue recording to play."
+description: "Type on a Cherry MX Blue keyboard in your browser and compare it with Brown and Red. Then see why it clicks, Cherry's force figures and who it suits."
 date: 2026-11-28
 faq:
+  - q: "What does Cherry MX Blue sound like?"
+    a: "A sharp, high click partway down, then a lower knock when the key hits the bottom. In our recording 65% of the sound energy is above 5 kHz, against 22% for MX Brown and 9% for MX Red."
+  - q: "Is Cherry MX Blue the loudest switch?"
+    a: "Not by Cherry's own wording. Cherry calls the MX Green, its heavier clicky switch, loud and robust. We can't tell you decibels: our recordings were not made to compare loudness."
   - q: "Are Cherry MX Blue switches clicky?"
-    a: "Yes. Cherry lists the MX2A Blue as tactile and clicky: you feel a bump and hear a click at the same point in the stroke. It is one of two clicky switches in Cherry's MX lineup, next to MX Green."
+    a: "Yes. Cherry lists the MX2A Blue as tactile and clicky: you feel a bump and hear a click at the same point in the stroke. The heavier MX Green clicks too, and so does the flat MX ULP Click."
   - q: "How much force does Cherry MX Blue need?"
     a: "Cherry's MX2A Blue page gives 60 cN operating force in its highlights and 50 cN actuation force in its properties table, with 2.2 mm pre-travel and 4.0 mm total travel."
   - q: "Why are Cherry MX Blue switches so loud?"
@@ -14,29 +18,37 @@ faq:
     a: "Some typists like the clear signal that a key has registered. In a shared room or on calls the click carries, which is why many people pick Brown or a linear switch there. Listening to the recording is the quickest way to judge."
 ---
 
-# Cherry MX Blue: the clicky switch, explained
+# Cherry MX Blue: type here and hear the click
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 2 January 2027</p>
 
-The Cherry MX Blue is the switch most people picture when they think of a loud mechanical keyboard. It has a bump you can feel and a click you can hear, both at the moment the key registers. This post covers how Cherry builds that click, the numbers on Cherry's own spec sheet, and a recording of an MX Blue keyboard you can play here.
+Cherry MX Blue is a clicky switch: you feel a bump and hear a sharp click while the key goes down. It is already selected below. Click the box and type, or press **Play a sentence**. Then switch to Brown or Red and type the same words.
 
-## Listen
+<SoundBoard :only="['CherryMX-blue-pbt', 'CherryMX-brown-pbt', 'CherryMX-red-pbt']" start="CherryMX-blue-pbt" />
 
-This is the Cherry MX Blue pack that ships with KeyCream, recorded in one take with PBT keycaps:
+Every key plays a recording of a real switch with PBT keycaps. The [keyboard sound test](/sounds) has four more switches.
 
-<PackSample id="CherryMX-blue-pbt" />
+## How MX Blue sounds next to Brown and Red
 
-To press single keys instead, open the [switch sound board](/sounds) and pick Cherry MX Blue. The same page has the Brown and Red recordings for comparison.
+We measured the 26 letter keys in each recording. The number is the share of the sound that sits above 5 kHz, where a click is and a knock isn't. It is the middle value of the 26 keys.
+
+| Switch | Sound above 5 kHz | Click |
+| --- | --- | --- |
+| MX Blue | 65% | yes |
+| MX Brown | 22% | no |
+| MX Red | 9% | no |
+
+So the Blue isn't just a louder Brown. Most of what you hear is the click itself. A different case or keycaps would change these numbers, so read them as a comparison of our three recordings. We measured them on 2 January 2027.
 
 ## Where the click comes from
 
 Cherry's product page explains it directly: the switching slide (the stem) of the MX Blue is made of two parts. When you press the key and the white part hits the blue stem after the tactile point, it makes the click. So the click is a separate event from the key bottoming out, and you hear it even if you stop pressing halfway.
 
-Cherry calls the switch "tactile & clicky". In its current lineup only two MX switches are listed "with click": MX Blue and MX Green, which Cherry describes as "loud, robust and noticeable".
+Cherry calls the switch "tactile & clicky". Its current list has two more switches with a click: MX Green, which Cherry describes as "loud, robust and noticeable", and MX ULP Click, a flat one for thin keyboards.
 
 ## Cherry's specs
 
-From Cherry's MX2A Blue product page, checked on 28 November 2026:
+From Cherry's MX2A Blue product page, checked on 2 January 2027:
 
 | | Cherry MX Blue |
 | --- | --- |

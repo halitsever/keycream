@@ -49,7 +49,7 @@ Other makers build clicky switches differently, but the idea is the same: a sepa
 | Cherry example | MX Red, MX Black | MX Brown | MX Blue, MX Green |
 | KeyCream packs | NovelKeys Cream, MX Red, MX Black | MX Brown, Everglide Crystal Purple, Everglide Oreo | MX Blue |
 
-Cherry's own switch list marks only two MX switches "with click": MX Blue and MX Green. It describes the Green as "loud, robust and noticeable". [Keyboard switch types](/blog/keyboard-switch-types) has one recording of each type.
+Cherry's own switch list marks MX Blue and MX Green "with click", plus MX ULP Click, a flat switch for thin keyboards. It describes the Green as "loud, robust and noticeable". [Keyboard switch types](/blog/keyboard-switch-types) has one recording of each type.
 
 ## Telling them apart by ear
 
