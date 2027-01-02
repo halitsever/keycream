@@ -25,9 +25,9 @@ Download KeyCream-x.y.z.zip from https://github.com/halitsever/keycream/releases
 - [Turn off keyboard sound](https://projects.halit.org/keycream/blog/turn-off-keyboard-sound): the setting on iPhone, Samsung, Android, iPad, Windows, Mac and Opera GX
 - [Mechvibes DX](https://projects.halit.org/keycream/blog/mechvibes-dx): the Rust rewrite that became Mechvibes 3, and a native Mac option
 - [Creamy keyboard switches](https://projects.halit.org/keycream/blog/creamy-keyboard-sound): eight switches compared, what the word means and what changes the sound
-- [Linear switches](https://projects.halit.org/keycream/blog/linear-keyboard-switches): Cherry MX Red and Black specs and recordings
+- [Linear switches](https://projects.halit.org/keycream/blog/linear-keyboard-switches): press Cherry MX Red, Black, Speed Silver, Silent Red and Silent Black on screen, with force and travel figures
 - [Brown switch sound](https://projects.halit.org/keycream/blog/cherry-mx-brown): type on a Cherry MX Brown recording, compared with red and blue, with measurements and specs
-- [Keyboard switch types](https://projects.halit.org/keycream/blog/keyboard-switch-types): linear, tactile and clicky
+- [Keyboard switch types](https://projects.halit.org/keycream/blog/keyboard-switch-types): press nine Cherry MX switches on screen, color chart with type, force and depth, which type to pick
 - [Red vs brown switches](https://projects.halit.org/keycream/blog/cherry-mx-red-vs-brown-vs-blue): red and brown compared by feel, force and sound, with a blind test, and how blue differs
 - [Mechvibes custom sounds](https://projects.halit.org/keycream/blog/mechvibes-custom-sound-packs): adding a pack to Mechvibes 3, making one in the editor, fixing a pack that will not import, and the V1 and V2 formats
 - [Is Mechvibes safe?](https://projects.halit.org/keycream/blog/is-mechvibes-safe): antivirus and SmartScreen warnings, official download sources, checking SHA256SUMS.txt, permissions and telemetry

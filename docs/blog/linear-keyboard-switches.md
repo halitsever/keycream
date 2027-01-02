@@ -1,70 +1,68 @@
 ---
-title: "Linear Switches: What Cherry MX Red and Black Sound Like"
+title: "Linear Switches: Cherry Red, Black, Silver and Silent"
 titleTemplate: false
-description: "What linear keyboard switches are, how Cherry MX Red and Black differ on Cherry's spec sheets, and real recordings of both plus NovelKeys Cream."
+description: "Press five Cherry MX linear switches on screen and compare force and depth: Red, Black, Speed Silver and the two silent ones, with real recordings."
 date: 2026-11-28
+updated: 2027-01-02
 faq:
-  - q: "What is a linear keyboard switch?"
-    a: "A switch that moves straight down with no tactile bump and no click. The force rises smoothly with the spring as you press. Cherry MX Red and Black are the classic examples."
+  - q: "What is a linear switch?"
+    a: "A keyboard switch that moves straight down with no bump and no click. The force rises with the spring until the key stops. Cherry MX Red and Black are the best known."
   - q: "What is the difference between Cherry MX Red and Black?"
-    a: "Both are linear with 2.0 mm pre-travel and 4.0 mm total travel on Cherry's product pages. The Red needs 45 cN of operating force and the Black 60 cN, so the Black is the heavier switch."
-  - q: "Are linear switches quieter?"
-    a: "They have no click mechanism, so they are quieter than clicky switches such as Cherry MX Blue. Most of their sound comes from the key bottoming out and returning, which keycaps, case and typing style also affect."
+    a: "The spring. Cherry lists 45 cN for the Red and 60 cN for the Black. Both register at 2.0 mm and stop at 4.0 mm."
   - q: "Are linear switches good for typing?"
-    a: "That is personal. Some people like the smooth stroke; others prefer the bump of a tactile switch as a sign the key registered. Listening to and trying both is the only reliable way to choose."
+    a: "Yes, if you like a smooth key. You get no signal when the key registers, so most people press it to the bottom. If you would rather feel that point, try a tactile switch such as Brown."
+  - q: "Are linear switches quiet?"
+    a: "Quieter than clicky switches, because they have no click. You still hear the key hit the bottom and come back. Silent Red and Silent Black damp that part in the stem."
+  - q: "Which linear switch is best for gaming?"
+    a: "Cherry's Speed Silver registers first, at 1.2 mm. A Red registers at 2.0 mm and forgives a resting finger more. The Black needs the most force, which helps against accidental presses."
 ---
 
-# Cherry MX Red, Black and other linear switches, by ear
+# Linear keyboard switches: press five and feel the difference
 
-<p class="post-meta">Halit Sever · 28 November 2026</p>
+<p class="post-meta">Halit Sever · Updated 2 January 2027</p>
 
-Linear switches are the simplest kind of mechanical keyboard switch: the key goes straight down and comes straight back up, with nothing in between. KeyCream has three linear recordings, Cherry MX Red, Cherry MX Black and NovelKeys Cream, and this post puts them next to each other with the numbers from the switch makers.
+A linear switch goes straight down: no bump, no click. So linear switches differ in only a few things, mainly how hard you push and how soon the key registers. Push these five down slowly to compare them.
 
-## What "linear" means
+<SwitchPress :only="['red', 'black', 'silver', 'silent-red', 'silent-black']" />
 
-Every mechanical switch has a stem pushed up by a spring. In a linear switch, nothing else touches the stem on the way down. The resistance rises evenly with the spring until the key bottoms out. There is no bump to feel and no click to hear.
+## Cherry's linear switches compared
 
-That differs from the other two families:
+| Cherry MX | Force | Registers at | Stops at |
+| --- | --- | --- | --- |
+| [Red](https://www.cherry.de/en-gb/product/mx2a-red) | 45 cN | 2.0 mm | 4.0 mm |
+| [Speed Silver](https://www.cherry.de/en-gb/product/mx2a-speed-silver) | 45 cN | 1.2 mm | 3.4 mm |
+| [Silent Red](https://www.cherry.de/en-gb/product/mx2a-silent-red) | 45 cN | 1.9 mm | 3.7 mm |
+| [Black](https://www.cherry.de/en-gb/product/mx2a-black) | 60 cN | 2.0 mm | 4.0 mm |
+| [Silent Black](https://www.cherry.de/en-gb/product/mx2a-silent-black) | 60 cN | 2.0 mm | 4.0 mm |
 
-- **Tactile** switches add a bump partway down, such as Cherry MX Brown.
-- **Clicky** switches add a bump and a click mechanism, such as Cherry MX Blue.
+The figures are the highlights on Cherry's product pages, read on 2 January 2027. For the Silent Black, the properties table on the same page repeats the numbers of the Silent Red, so check the data sheet if a tenth of a millimetre matters to you.
 
-[Keyboard switch types](/blog/keyboard-switch-types) has all three side by side.
+## Which linear switch should you get?
 
-## Cherry MX Red and Black on paper
+- **Red** if this is your first linear. It is light, and many keyboards are sold with it.
+- **Black** if you rest your fingers on the keys or hit Red too easily. It needs a third more force. [More about the Black](/blog/cherry-mx-black).
+- **Speed Silver** for quick taps in games. It registers 0.8 mm before a Red, so a resting finger can type a letter you did not want.
+- **Silent Red or Silent Black** for an office or a shared room. The damping sits in the stem.
 
-From Cherry's product pages for the current MX2A versions, checked on 28 November 2026:
+If you want to feel when a key registers, a linear switch is the wrong type. [Keyboard switch types](/blog/keyboard-switch-types) lets you press a tactile and a clicky one too.
 
-| | Cherry MX Red | Cherry MX Black |
-| --- | --- | --- |
-| Type | linear | linear |
-| Operating force | 45 cN | 60 cN |
-| Pre-travel | 2.0 mm | 2.0 mm |
-| Total travel | 4.0 mm | 4.0 mm |
-
-Same travel, different springs. The Black takes a third more force to actuate, so it feels heavier. Neither has a bump or a click.
-
-KeyCream's packs don't say which generation of each switch was recorded, so treat the table as Cherry's spec for the switch, not a measurement of the recording.
-
-## What they sound like
-
-All three recordings below are KeyCream's own packs, which come from the Mechvibes project. The Cherry MX packs were recorded in one take with PBT keycaps; NovelKeys Cream has one file per key.
+## What linear switches sound like
 
 <PackSample id="CherryMX-red-pbt" />
 <PackSample id="CherryMX-black-pbt" />
 <PackSample id="NovelKeys-cream" />
 
-For a fairer comparison, type the same sentence on the [switch sound board](/sounds) with each one selected. Every key there is leveled the same way the app does, so differences in loudness between recordings do not mislead you.
+Almost all of the sound is the key hitting the bottom and springing back, plus the keycap and the case around it. That is why one linear switch can sound sharp in one keyboard and deep in another. The Cherry recordings were made with PBT keycaps, and we don't know which generation of the switch was used.
 
-With a linear switch, almost all of the sound comes from the stem bottoming out and springing back, plus the keycap and the keyboard around it. That is why the same switch can sound quite different in two keyboards, and why recordings are easier to compare than descriptions.
+Type the same sentence with each one on the [keyboard sound test](/sounds), where every key is set to a similar loudness.
 
-## A note on magnetic switches
+## Cream and creamy linear switches
 
-Magnetic (Hall effect) switches are a separate category that comes up in the same searches. They sense the key position with a magnet and a sensor instead of a metal contact, which lets some keyboards change the actuation point. Many of them have a linear feel. KeyCream has no recording of one, so there is nothing to play here.
+Two different things share this word. **NovelKeys Cream** is a product, a linear switch, and the third recording above. **Creamy** describes a soft, deep sound, and many linear switches from other makers are sold with it. We compared eight of them in [creamy keyboard switches](/blog/creamy-keyboard-sound).
 
-## Linear switch sounds on a Mac
+## Linear switches on a Mac without buying one
 
-[KeyCream](/) plays these recordings for every key you press on a Mac, from the menu bar. Pick **Cherry MX Red**, **Cherry MX Black** or **NovelKeys Cream** from **Sound Pack**. It is free, open source and runs on macOS 14 or later.
+[KeyCream](/) plays these recordings for every key you press on a Mac, from the menu bar. Pick **Cherry MX Red**, **Cherry MX Black** or **NovelKeys Cream** under **Sound Pack**. It is free and open source, and needs macOS 14 or later.
 
 ## FAQ
 
